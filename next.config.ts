@@ -1,4 +1,4 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ['localhost', '127.0.0.1'],
@@ -6,39 +6,6 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
   reactStrictMode: true,
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'images.credly.com',
-      },
-      {
-        protocol: 'https',
-        hostname: '*.supabase.co',
-      },
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
-      },
-    ],
-  },
-  experimental: {
-    optimizePackageImports: ['lucide-react'],
-  },
-  async redirects() {
-    return [
-      {
-        source: '/fitness',
-        destination: '/dashboard/fitness',
-        permanent: false,
-      },
-      {
-        source: '/pricing',
-        destination: '/packages',
-        permanent: true,
-      },
-    ];
-  },
   async headers() {
     return [
       {
@@ -66,7 +33,7 @@ const nextConfig: NextConfig = {
           },
           {
             key: 'Permissions-Policy',
-            value: 'camera=(self), microphone=(self), geolocation=()',
+            value: 'camera=(), microphone=(), geolocation=()',
           },
           {
             key: 'Cross-Origin-Opener-Policy',
@@ -76,14 +43,12 @@ const nextConfig: NextConfig = {
             key: 'Content-Security-Policy',
             value: [
               "default-src 'self'",
-              `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''} 'wasm-unsafe-eval' https://js.stripe.com`,
+              `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''}`,
               "style-src 'self' 'unsafe-inline'",
-              "img-src 'self' data: blob: https://images.credly.com https://*.supabase.co https://images.unsplash.com",
+              "img-src 'self' data: blob:",
               "font-src 'self' data:",
-              "media-src 'self' blob: data: https://*.supabase.co",
-              "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.stripe.com https://api.tryvital.io https://link.tryvital.io",
-              "worker-src 'self' blob:",
-              "frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://open.spotify.com",
+              "connect-src 'self'",
+              "frame-src 'self'",
               "frame-ancestors 'self'",
               "form-action 'self'",
               "object-src 'none'",
@@ -110,32 +75,6 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: '/videos/:path*',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=86400, stale-while-revalidate=604800',
-          },
-          {
-            key: 'Cross-Origin-Resource-Policy',
-            value: 'same-origin',
-          },
-          {
-            key: 'X-Robots-Tag',
-            value: 'noai, noimageai',
-          },
-        ],
-      },
-      {
-        source: '/(models|wasm)/:path*',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=86400, stale-while-revalidate=604800',
-          },
-        ],
-      },
-      {
         source: '/(favicon.ico|apple-touch-icon.png|manifest.webmanifest)',
         headers: [
           {
@@ -144,17 +83,8 @@ const nextConfig: NextConfig = {
           },
         ],
       },
-      {
-        source: '/documents/:path*',
-        headers: [
-          {
-            key: 'X-Robots-Tag',
-            value: 'noindex, nofollow, noarchive, noai',
-          },
-        ],
-      },
-    ];
+    ]
   },
-};
+}
 
-export default nextConfig;
+export default nextConfig

@@ -7,18 +7,12 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: '*',
         allow: [
           '/',
-          '/packages',
-          '/audit',
-          '/corporate',
-          '/apps',
-          '/exercises/',
-          '/apply',
           '/privacy',
           '/health-privacy',
           '/terms',
-          '/async-coaching',
+          '/accessibility',
         ],
-        disallow: ['/coach/', '/dashboard/', '/enterprise', '/enterprise/', '/api/', '/auth/', '/preview/', '/test-harness/', '/credentials', '/documents/', '/whats-new'],
+        disallow: ['/api/'],
       },
       {
         userAgent: [

@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import robots from './robots'
 
 describe('app/robots.ts', () => {
-  it('generates valid robots configuration with all public routes allowed', () => {
+  it('allows only active lean launch and legal routes and disallows /api/', () => {
     const config = robots()
     expect(config).toBeDefined()
     expect(config.sitemap).toContain('sitemap.xml')
@@ -15,25 +15,18 @@ describe('app/robots.ts', () => {
       ? wildcardRule?.allow
       : [wildcardRule?.allow]
 
-    expect(allow).toContain('/')
-    expect(allow).toContain('/packages')
-    expect(allow).not.toContain('/credentials')
-    expect(allow).toContain('/audit')
-    expect(allow).toContain('/corporate')
-    expect(allow).toContain('/apps')
-    expect(allow).toContain('/exercises/')
+    expect(allow).toEqual([
+      '/',
+      '/privacy',
+      '/health-privacy',
+      '/terms',
+      '/accessibility',
+    ])
 
     const disallow = Array.isArray(wildcardRule?.disallow)
       ? wildcardRule?.disallow
       : [wildcardRule?.disallow]
 
-    expect(disallow).toContain('/coach/')
-    expect(disallow).toContain('/dashboard/')
-    expect(disallow).toContain('/enterprise')
-    expect(disallow).toContain('/enterprise/')
     expect(disallow).toContain('/api/')
-    expect(disallow).toContain('/preview/')
-    expect(disallow).toContain('/credentials')
-    expect(disallow).toContain('/documents/')
   })
 })

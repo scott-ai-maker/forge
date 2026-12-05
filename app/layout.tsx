@@ -26,10 +26,11 @@ const siteUrl =
 
 export const metadata: Metadata = {
   title: {
-    default: 'Forge Athletic | Online Personal Training & 3D Movement Screening',
+    default: 'Forge Athletic | Remote Strength & Conditioning via NASM Edge',
     template: '%s | Forge Athletic',
   },
-  description: 'Precision sports science and online personal training for real lives. Evidence-based NASM OPT™ 5-phase periodization, in-browser 33-point camera movement screening, and direct human coaching.',
+  description:
+    'Remote strength and conditioning built around your calendar. Years of 1-on-1 coaching, delivered through NASM Edge with weekly adjustments—not a recycled PDF.',
   metadataBase: new URL(siteUrl),
   alternates: {
     canonical: './',
@@ -60,35 +61,32 @@ export const metadata: Metadata = {
       { url: '/images/icon-192.png?v=3', sizes: '192x192', type: 'image/png' },
     ],
   },
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: 'black-translucent',
-    title: 'Forge Athletic',
-  },
   formatDetection: {
     telephone: false,
   },
   openGraph: {
-    title: 'Forge Athletic | Online Personal Training & 3D Movement Screening',
-    description: 'Built From The Ground Up. Precision Science For Real Lives. Evidence-led training for real schedules and real lives.',
+    title: 'Forge Athletic | Remote Strength & Conditioning via NASM Edge',
+    description:
+      'Years of 1-on-1 coaching, delivered through NASM Edge with weekly adjustments—not a recycled PDF.',
     url: siteUrl,
     siteName: 'Forge Athletic',
     locale: 'en_US',
     type: 'website',
     images: [
       {
-        url: '/images/brand/logo-concept-1-kinetic-f.jpg',
+        url: '/images/brand/forge-crest-mark.png',
         width: 1024,
         height: 1024,
-        alt: 'Forge Athletic kinetic F monogram',
+        alt: 'Forge Athletic crest mark',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Forge Athletic | Online Personal Training & 3D Movement Screening',
-    description: 'Built From The Ground Up. Precision Science For Real Lives.',
-    images: ['/images/brand/logo-concept-1-kinetic-f.jpg'],
+    title: 'Forge Athletic | Remote Strength & Conditioning via NASM Edge',
+    description:
+      'Years of 1-on-1 coaching, delivered through NASM Edge with weekly adjustments—not a recycled PDF.',
+    images: ['/images/brand/forge-crest-mark.png'],
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
@@ -115,32 +113,32 @@ const forgeStructuredData = {
       '@type': 'Organization',
       '@id': `${siteUrl}/#organization`,
       name: 'Forge Athletic',
-      alternateName: ['Forge', 'Forge Athletic Coaching'],
-      description: 'Built From The Ground Up. Precision Science For Real Lives. Evidence-led training, movement screening, and coaching.',
+      alternateName: ['Forge', 'Forge Athletic Performance, LLC'],
+      description:
+        'Remote strength and conditioning delivered through NASM Edge with individualized weekly coaching adjustments.',
       url: siteUrl,
       logo: {
         '@type': 'ImageObject',
-        url: `${siteUrl}/images/icon-512.png?v=2`,
+        url: `${siteUrl}/images/icon-512.png?v=3`,
         width: 512,
         height: 512,
       },
-      image: `${siteUrl}/images/brand/logo-concept-1-kinetic-f.jpg`,
+      image: `${siteUrl}/images/brand/forge-crest-mark.png`,
       founder: {
         '@type': 'Person',
-        name: 'Coach Gordon',
-        jobTitle: 'Head Coach & Founder',
+        name: 'Scott Gordon',
+        jobTitle: 'Founder & Head Coach, NASM-CPT',
       },
       areaServed: {
         '@type': 'Country',
         name: 'United States',
       },
       knowsAbout: [
-        'NASM OPT 5-Phase Periodization',
-        'In-Browser MediaPipe 33-Point Posture & Readiness Screening',
-        'Overhead Squat Movement Screening',
-        'Adaptive Home, Apartment Gym & Hotel Travel Training',
-        'Asynchronous Form Lab Video Coaching',
-        'Joint-First Strength & Longevity Coaching',
+        'Remote Strength and Conditioning',
+        'NASM OPT Periodization',
+        'NASM Edge Programming',
+        'Asynchronous Video Form Coaching',
+        '1-on-1 Virtual Personal Training',
       ],
     },
     {
@@ -148,7 +146,7 @@ const forgeStructuredData = {
       '@id': `${siteUrl}/#website`,
       url: siteUrl,
       name: 'Forge Athletic',
-      description: 'Precision Science For Real Lives · Online Personal Training & Movement Screening',
+      description: 'Remote Strength & Conditioning via NASM Edge',
       publisher: {
         '@id': `${siteUrl}/#organization`,
       },
@@ -159,7 +157,7 @@ const forgeStructuredData = {
       '@id': `${siteUrl}/#service`,
       name: 'Forge Athletic',
       url: siteUrl,
-      image: `${siteUrl}/images/brand/logo-concept-1-kinetic-f.jpg`,
+      image: `${siteUrl}/images/brand/forge-crest-mark.png`,
       priceRange: '$$',
       currenciesAccepted: 'USD',
       paymentAccepted: 'Credit Card, Apple Pay, Google Pay, Stripe',
@@ -180,23 +178,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-US" className={`${barlowCondensed.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
         <meta name="darkreader-lock" />
-        {/* Apple iOS PWA / Standalone Web App Splash Screens */}
-        <link rel="apple-touch-startup-image" href="/splash/apple-splash-1290-2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-        <link rel="apple-touch-startup-image" href="/splash/apple-splash-1179-2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-        <link rel="apple-touch-startup-image" href="/splash/apple-splash-1284-2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-        <link rel="apple-touch-startup-image" href="/splash/apple-splash-1170-2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-        <link rel="apple-touch-startup-image" href="/splash/apple-splash-1125-2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-        <link rel="apple-touch-startup-image" href="/splash/apple-splash-1242-2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-        <link rel="apple-touch-startup-image" href="/splash/apple-splash-828-1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
-        <link rel="apple-touch-startup-image" href="/splash/apple-splash-1242-2208.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-        <link rel="apple-touch-startup-image" href="/splash/apple-splash-750-1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
-        <link rel="apple-touch-startup-image" href="/splash/apple-splash-640-1136.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
-        <link rel="apple-touch-startup-image" href="/splash/apple-splash-2048-2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
-        <link rel="apple-touch-startup-image" href="/splash/apple-splash-1668-2388.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
-        <link rel="apple-touch-startup-image" href="/splash/apple-splash-1640-2360.png" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
-        <link rel="apple-touch-startup-image" href="/splash/apple-splash-1620-2160.png" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
-        <link rel="apple-touch-startup-image" href="/splash/apple-splash-1536-2048.png" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
-        <link rel="apple-touch-startup-image" href="/splash/apple-splash-1488-2266.png" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(forgeStructuredData) }}

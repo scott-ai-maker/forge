@@ -24,7 +24,6 @@ export async function proxy(request: NextRequest) {
     pathname === '/api/intake' ||
     pathname.startsWith('/_next/') ||
     pathname.startsWith('/images/') ||
-    pathname.startsWith('/splash/') ||
     pathname.startsWith('/favicon') ||
     pathname.startsWith('/apple-touch-icon')
   ) {

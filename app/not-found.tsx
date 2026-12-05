@@ -4,82 +4,21 @@ export default function NotFound() {
   return (
     <main
       id="main-content"
-      style={{
-        minHeight: '100dvh',
-        background: 'radial-gradient(ellipse at 50% 20%, rgba(197, 160, 89, 0.08) 0%, transparent 70%), var(--navy)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '24px',
-      }}
+      className="flex min-h-dvh items-center justify-center bg-[#0f172a] px-6 py-12 text-slate-100"
     >
-      <div
-        style={{
-          maxWidth: '520px',
-          width: '100%',
-          textAlign: 'center',
-          background: 'rgba(14, 23, 36, 0.85)',
-          border: '1px solid rgba(197, 160, 89, 0.3)',
-          borderRadius: '8px',
-          padding: '40px 28px',
-          boxShadow: '0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(197, 160, 89, 0.05)',
-        }}
-      >
-        <h1
-          className="font-serif gold-gradient-text"
-          style={{
-            fontSize: '64px',
-            letterSpacing: '0.06em',
-            marginBottom: '8px',
-            lineHeight: '1',
-            fontWeight: 700,
-          }}
-        >
-          404
+      <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-[#1e293b]/80 p-8 text-center shadow-2xl">
+        <p className="text-5xl font-extrabold tracking-tight text-amber-400">404</p>
+        <h1 className="mt-2 text-xl font-bold tracking-wide text-white">
+          Page Not Found
         </h1>
-        <h2
-          className="font-serif"
-          style={{
-            fontSize: '22px',
-            color: 'var(--white)',
-            letterSpacing: '0.05em',
-            marginBottom: '16px',
-            fontWeight: 600,
-          }}
-        >
-          PAGE NOT FOUND
-        </h2>
-        <p
-          style={{
-            fontFamily: 'Raleway, sans-serif',
-            fontSize: '15px',
-            color: 'var(--gray)',
-            marginBottom: '32px',
-            lineHeight: '1.6',
-          }}
-        >
-          The page you&apos;re looking for doesn&apos;t exist or has been moved. Check the URL or return to home.
+        <p className="mt-3 text-sm leading-relaxed text-slate-300">
+          The page you&apos;re looking for doesn&apos;t exist or has moved. Client training and messaging now live inside NASM Edge.
         </p>
         <Link
           href="/"
-          className="tactile-btn"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            background: 'var(--gold)',
-            color: '#080E14',
-            textDecoration: 'none',
-            fontFamily: 'Raleway, sans-serif',
-            fontWeight: 700,
-            fontSize: '14px',
-            letterSpacing: '0.04em',
-            padding: '12px 28px',
-            borderRadius: '4px',
-            boxShadow: '0 4px 15px rgba(197, 160, 89, 0.3)',
-          }}
+          className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-lg bg-amber-500 px-6 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-amber-400"
         >
-          Back to Home
+          Back to Forge Athletic
         </Link>
       </div>
     </main>

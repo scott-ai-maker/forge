@@ -1,5 +1,0 @@
-include ':app'
-rootProject.name = 'Forge Athletic'
-
-apply from: 'capacitor.settings.gradle'
-

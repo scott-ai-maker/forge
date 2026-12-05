@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">Forge Athletic</string>
-    <string name="title_activity_main">Forge Athletic</string>
-    <string name="package_name">com.forgeathletic.app</string>
-    <string name="custom_url_scheme">com.forgeathletic.app</string>
-    <string name="health_permissions_rationale">Forge Athletic reads your heart rate, resting heart rate, HRV, steps, walking/running distance, active and total calories burned, sleep, and workouts solely to calculate recovery readiness and calibrate your periodized training program.</string>
-</resources>
