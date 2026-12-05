@@ -3,6 +3,7 @@ import path from 'node:path'
 import { NextRequest } from 'next/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { resetRateLimiterForTests } from '@/src/lib/security/rateLimiter'
+import { resolveNasmEdgeRecommendation } from '@/lib/nasm-edge-mapping'
 import { POST } from './route'
 import { proxy } from '@/proxy'
 
@@ -58,6 +59,63 @@ describe('Forge Athletic Lean Single-Page Launch Kit & /api/intake', () => {
     expect(json.summary).toContain('Experience Level: Intermediate')
     expect(json.summary).toContain('Hybrid Coaching — Founding January Rate ($149/mo — locked 6 months)')
     expect(json.summary).toContain('Nothing bills until NASM Edge profile is linked.')
+    // Internal coach Edge Quick-Match stays in coach email only, not client summary
+    expect(json.summary).not.toContain('COACH NASM EDGE QUICK-MATCH')
+  })
+
+  it('maps all 75 intake combinations to exact NASM Edge templates and flags the 18 live programs', () => {
+    const goals = [
+      'Strength & Muscle',
+      'Fat Loss & Conditioning',
+      'Joint-Friendly Longevity',
+      'Athletic Performance',
+      'Consistent Routine',
+    ]
+    const levels = ['Beginner', 'Intermediate', 'Advanced']
+    const equipments = [
+      'Commercial Gym',
+      'Home Dumbbells & Bench',
+      'Garage Barbell Setup',
+      'Apartment / Hotel Gym',
+      'Bodyweight Only',
+    ]
+
+    let liveCount = 0
+    for (const goal of goals) {
+      for (const experienceLevel of levels) {
+        for (const equipment of equipments) {
+          const match = resolveNasmEdgeRecommendation({ goal, experienceLevel, equipment })
+          expect(match).not.toBeNull()
+          expect(match?.targetProgramName).toMatch(/^FA \| [A-Z]{3} \| (BEG|INT|ADV) \| (COMM|HOME|GRG|APT|BW) \| /)
+          expect(match?.recommendedBaseProgram).toMatch(/^FA \| /)
+          if (match?.isLiveInEdge) liveCount += 1
+        }
+      }
+    }
+
+    expect(liveCount).toBe(18)
+
+    const directHit = resolveNasmEdgeRecommendation({
+      goal: 'Strength & Muscle',
+      experienceLevel: 'Intermediate',
+      equipment: 'Home Dumbbells & Bench',
+      injuries: 'None reported',
+    })
+    expect(directHit?.isLiveInEdge).toBe(true)
+    expect(directHit?.targetProgramName).toBe('FA | STR | INT | HOME | 4d (OPT P2-3)')
+    expect(directHit?.edgeCategory).toBe('Muscle Gain')
+    expect(directHit?.hasInjuryFlag).toBe(false)
+
+    const swapMatch = resolveNasmEdgeRecommendation({
+      goal: 'Strength & Muscle',
+      experienceLevel: 'Intermediate',
+      equipment: 'Apartment / Hotel Gym',
+      injuries: 'Mild right shoulder impingement',
+    })
+    expect(swapMatch?.isLiveInEdge).toBe(false)
+    expect(swapMatch?.targetProgramName).toBe('FA | STR | INT | APT | 4d (OPT P2-3)')
+    expect(swapMatch?.recommendedBaseProgram).toBe('FA | STR | INT | HOME | 4d (OPT P2-3)')
+    expect(swapMatch?.hasInjuryFlag).toBe(true)
   })
 
   it('rejects unsupported experience levels with 400', async () => {
@@ -107,6 +165,16 @@ describe('Forge Athletic Lean Single-Page Launch Kit & /api/intake', () => {
     expect(ops).toContain('Template 3')
     expect(ops).toContain('Stripe')
     expect(ops).toContain('NASM Edge')
+    expect(ops).toContain('E-Sign PAR-Q+')
+
+    const parqKit = fs.readFileSync(
+      path.resolve(process.cwd(), 'docs/client-onboarding-parq-waiver.md'),
+      'utf-8'
+    )
+    expect(parqKit).toContain('PAR-Q+ General Health Screening')
+    expect(parqKit).toContain('Forge Athletic Performance, LLC')
+    expect(parqKit).toContain('eparmedx.com')
+    expect(parqKit).toContain('Client Electronic Signature')
   })
 
   it('routes single-page traffic cleanly in proxy.ts while preserving legal pages and /api/intake', async () => {

@@ -36,7 +36,7 @@
 1. **Asynchronous by Default:** Set expectations on Day 1 that NASM Edge messages and form clips are reviewed on **Monday & Thursday evenings** (and Hybrid check-ins on **Fridays**).
 2. **2-Minute Video Feedback Rule:** Record concise 60–90 second voice/text cues per form clip instead of writing essays.
 3. **Hard Cap on 1-on-1 Virtual:** Keep live 1-on-1 remote seats strictly capped at **2–3 active clients** until certification exams are complete.
-4. **Template Libraries Inside NASM Edge:** Build 4 reusable base templates in NASM Edge (`Commercial Gym 3-Day`, `Home Dumbbell 3-Day`, `4-Day Upper/Lower`, `30-Min Travel/Express`) and customize each client's weekly loads, tempo, and joint swaps from those bases.
+4. **Template Libraries Inside NASM Edge:** 18 live base programs (63 workouts) covering all 15 Goal × Experience Level tracks and all 5 equipment setups are built inside NASM Edge (`My Programs`), backed by the full 75-template swap matrix in `docs/nasm-edge-templates/README.md`. Customize weekly loads, tempo, and joint swaps from those bases.
 
 ---
 
@@ -105,12 +105,12 @@ Run this exact dry run with a **personal secondary email** (e.g., `yourname+test
   - [ ] **"Copy Summary"** copies clean formatted intake text to clipboard.
   - [ ] Notification email arrives in `scott@forge-athletic.app` within 30 seconds (with `Reply-To` set to the test client's email).
 
-### Phase B — NASM Edge Onboarding & Profile Link
-- [ ] Log into your **NASM Edge Coach Portal** and create a client invite using `yourname+test@gmail.com`.
-- [ ] Open the invite email on your phone, install/open the **NASM Edge** client app, and accept the invite.
-- [ ] Verify the test client completes NASM Edge's **PAR-Q+ / waiver / baseline intake** inside the app.
-- [ ] Confirm in Coach Portal that the test client status flips from **Pending** to **Active / Linked**.
-- [ ] Assign a 1-week starter program (e.g., 3-day Home Dumbbell block) and confirm it renders properly on the test client's phone with exercise videos and set/rep logging.
+### Phase B — NASM Edge Onboarding, E-Sign PAR-Q+ & Profile Link
+- [ ] Log into your **NASM Edge Coach Portal** and create a client invite (`Clients → +`: Email, First Name, Last Name) using `yourname+test@gmail.com`.
+- [ ] Send the **Welcome + E-Sign PAR-Q+ & Remote Coaching Waiver** email from `docs/client-onboarding-parq-waiver.md` *(NASM Edge does not include a built-in PAR-Q+ or liability waiver)*.
+- [ ] Open the invite email on your phone, install/open the **NASM Edge** client app, accept the invite, and complete a test e-sign of your **PAR-Q+ & Waiver** packet.
+- [ ] Confirm the signed PAR-Q+ PDF is archived privately (all 7 questions `NO` or medical clearance obtained) and confirm in NASM Edge Coach Portal that the test client flips from **Pending** to **Active / Linked**.
+- [ ] Assign the matched starter program from your Coach Email Quick-Match (`Clients → Schedule → + → Programs → My Programs`) and confirm it renders properly on the test client's phone with exercise videos and set/rep logging.
 
 ### Phase C — Check-In & Async Form Review Loop
 - [ ] On the test client phone, log 1 completed workout inside NASM Edge and send 1 test message + 1 short 10-second form clip.

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { z } from 'zod'
+import { resolveNasmEdgeRecommendation } from '@/lib/nasm-edge-mapping'
 import { checkSlidingWindowRateLimit, resolveRequestSubjectKey } from '@/src/lib/security/rateLimiter'
 
 const TIER_RATES = {
@@ -87,6 +88,62 @@ export async function POST(req: NextRequest) {
     'Billing Rule: Nothing bills until NASM Edge profile is linked.',
   ].join('\n')
 
+  const edgeMatch = resolveNasmEdgeRecommendation({
+    goal: data.goal,
+    experienceLevel: data.experienceLevel,
+    equipment: data.equipment,
+    injuries: injuriesText,
+  })
+
+  const coachEmailText = edgeMatch
+    ? [
+        summary,
+        '',
+        'COACH NASM EDGE QUICK-MATCH (INTERNAL)',
+        '======================================',
+        `Target Program: ${edgeMatch.targetProgramName}`,
+        `NASM Edge Category: ${edgeMatch.edgeCategory}`,
+        `Status: ${edgeMatch.isLiveInEdge ? 'READY IN MY PROGRAMS' : `SWAP FROM LIVE BASE (${edgeMatch.recommendedBaseProgram})`}`,
+        `Action: ${edgeMatch.actionSummary}`,
+        `Template Guide: ${edgeMatch.templateDocPath}`,
+        'Pre-Week 1 Gate: Send NASM Edge invite + E-Sign PAR-Q+ & Waiver link (docs/client-onboarding-parq-waiver.md) before scheduling Week 1.',
+        ...(edgeMatch.hasInjuryFlag
+          ? ['Injury Alert: Review Joint Quick-Swap Table in docs/nasm-edge-templates/README.md before scheduling Week 1.']
+          : []),
+      ].join('\n')
+    : summary
+
+  const coachMatchHtml = edgeMatch
+    ? `
+      <div style="margin-top: 20px; padding: 16px; border-radius: 10px; border: 1px solid ${edgeMatch.isLiveInEdge ? '#10b981' : '#f59e0b'}; background: #1e293b;">
+        <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: ${edgeMatch.isLiveInEdge ? '#34d399' : '#fbbf24'};">
+          COACH NASM EDGE QUICK-MATCH &middot; ${edgeMatch.isLiveInEdge ? 'READY IN MY PROGRAMS' : 'DUPLICATE &amp; SWAP'}
+        </div>
+        <div style="margin-top: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; color: #ffffff;">
+          ${escapeHtml(edgeMatch.targetProgramName)}
+        </div>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px;">
+          <tr><td style="padding: 4px 0; color: #94a3b8; width: 150px;"><strong>Edge Category:</strong></td><td style="padding: 4px 0; color: #f8fafc;">${escapeHtml(edgeMatch.edgeCategory)}</td></tr>
+          ${
+            !edgeMatch.isLiveInEdge
+              ? `<tr><td style="padding: 4px 0; color: #94a3b8;"><strong>Closest Live Base:</strong></td><td style="padding: 4px 0; font-family: ui-monospace, monospace; color: #fde68a;">${escapeHtml(edgeMatch.recommendedBaseProgram)}</td></tr>`
+              : ''
+          }
+          <tr><td style="padding: 4px 0; color: #94a3b8; vertical-align: top;"><strong>Next Step:</strong></td><td style="padding: 4px 0; color: #e2e8f0;">${escapeHtml(edgeMatch.actionSummary)}</td></tr>
+          <tr><td style="padding: 4px 0; color: #94a3b8;"><strong>Template Guide:</strong></td><td style="padding: 4px 0; font-family: ui-monospace, monospace; color: #cbd5e1;">${escapeHtml(edgeMatch.templateDocPath)}</td></tr>
+          <tr><td style="padding: 4px 0; color: #94a3b8; vertical-align: top;"><strong>Pre-Week 1 Gate:</strong></td><td style="padding: 4px 0; color: #cbd5e1;">Send NASM Edge invite + E-Sign PAR-Q+ &amp; Waiver link before scheduling Week 1.</td></tr>
+        </table>
+        ${
+          edgeMatch.hasInjuryFlag
+            ? `<div style="margin-top: 10px; padding: 8px 10px; border-radius: 6px; background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.4); color: #fecdd3; font-size: 12px;">
+                <strong>&#9888; Joint / Injury Flag:</strong> Review the client&rsquo;s reported limits against the Joint Quick-Swap Table before scheduling Week 1.
+              </div>`
+            : ''
+        }
+      </div>
+    `
+    : ''
+
   let emailed = false
   const resendApiKey = process.env.RESEND_API_KEY?.trim()
   if (resendApiKey) {
@@ -100,7 +157,7 @@ export async function POST(req: NextRequest) {
         to: [toEmail],
         replyTo: data.email,
         subject: `[Forge Athletic] New NASM Edge Intake — ${data.name} (${data.tier})`,
-        text: summary,
+        text: coachEmailText,
         html: `
           <div style="font-family: Inter, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; padding: 24px; border-radius: 12px;">
             <h2 style="margin: 0 0 12px; color: #f59e0b; letter-spacing: 0.08em;">FORGE ATHLETIC — NEW CLIENT INTAKE</h2>
@@ -115,6 +172,7 @@ export async function POST(req: NextRequest) {
               <tr><td style="padding: 6px 0; color: #94a3b8;"><strong>Equipment:</strong></td><td style="padding: 6px 0; color: #ffffff;">${escapeHtml(data.equipment)}</td></tr>
               <tr><td style="padding: 6px 0; color: #94a3b8; vertical-align: top;"><strong>Injuries / Limits:</strong></td><td style="padding: 6px 0; color: #ffffff;">${escapeHtml(injuriesText)}</td></tr>
             </table>
+            ${coachMatchHtml}
           </div>
         `,
       })
