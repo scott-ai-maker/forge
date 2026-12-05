@@ -14,7 +14,7 @@ if (
   })
 }
 
-const VERSION = 'gaa-v1.59.0'
+const VERSION = 'gaa-v1.59.1'
 const OFFLINE_URL = '/offline.html'
 
 const PRECACHE = [

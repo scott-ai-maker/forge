@@ -804,6 +804,12 @@ export default function ForgeLaunchPage() {
             <Link href="/terms" className="text-slate-400 no-underline hover:text-amber-300">
               Terms
             </Link>
+            <Link href="/health-privacy" className="text-slate-400 no-underline hover:text-amber-300">
+              Health Privacy
+            </Link>
+            <Link href="/accessibility" className="text-slate-400 no-underline hover:text-amber-300">
+              Accessibility
+            </Link>
             <span className="text-slate-500">&copy; {new Date().getFullYear()} Forge Athletic Performance, LLC</span>
           </div>
         </div>

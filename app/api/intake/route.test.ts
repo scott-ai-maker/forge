@@ -97,4 +97,32 @@ describe('Forge Athletic Lean Single-Page Launch Kit & /api/intake', () => {
     const oldApiRes = await proxy(new NextRequest('http://localhost:3000/api/waitlist'))
     expect(oldApiRes.status).toBe(410)
   })
+
+  it('ensures all legal pages use ForgeLegalShell with zero links to retired multi-page routes', () => {
+    const legalPages = [
+      'app/privacy/page.tsx',
+      'app/terms/page.tsx',
+      'app/health-privacy/page.tsx',
+      'app/accessibility/page.tsx',
+    ]
+
+    for (const relPath of legalPages) {
+      const source = fs.readFileSync(path.resolve(process.cwd(), relPath), 'utf-8')
+      expect(source).toContain('ForgeLegalShell')
+      expect(source).toContain('Forge Athletic Performance, LLC')
+      expect(source).not.toContain('SiteHeader')
+      expect(source).not.toContain('SiteFooter')
+      expect(source).not.toContain('MarketingLoginActions')
+      expect(source).not.toContain("'/packages'")
+      expect(source).not.toContain("'/apply'")
+      expect(source).not.toContain('/sms-consent')
+      expect(source).not.toContain('/health-connect-rationale')
+    }
+
+    const termsSource = fs.readFileSync(path.resolve(process.cwd(), 'app/terms/page.tsx'), 'utf-8')
+    expect(termsSource).toContain('$99/mo')
+    expect(termsSource).toContain('$149/mo')
+    expect(termsSource).toContain('$299/mo')
+    expect(termsSource).toContain('NASM Edge')
+  })
 })

@@ -4,9 +4,9 @@
  * https://semver.org/spec/v2.0.0.html
  */
 
-export const APP_VERSION = '1.59.0'
+export const APP_VERSION = '1.59.1'
 export const APP_RELEASE_DATE = '2026-12-04'
-export const APP_RELEASE_CODENAME = 'Lean Single-Page NASM Edge Launch Kit'
+export const APP_RELEASE_CODENAME = 'Lean Single-Page Legal Suite Alignment'
 
 export type ReleaseCategory = 'major' | 'feature' | 'intelligence' | 'fix' | 'security'
 
@@ -32,6 +32,21 @@ export interface ReleaseLogEntry {
 }
 
 export const RELEASE_LOG: ReleaseLogEntry[] = [
+  {
+    version: '1.59.1',
+    date: '2026-12-04',
+    codename: 'Lean Single-Page Legal Suite Alignment',
+    category: 'fix',
+    badge: 'Legal Suite Alignment',
+    title: 'v1.59.1 — Legal Pages Aligned to Lean Single-Page NASM Edge Architecture & Founding Rates',
+    summary:
+      'Replaced legacy multi-page headers, footers, and retired platform references across /privacy, /terms, /health-privacy, and /accessibility with ForgeLegalShell and accurate NASM Edge, Stripe, and Founding January ($99 / $149 / $299) disclosures.',
+    highlights: [
+      'Unified Lean Legal Shell: Added ForgeLegalShell matching the dark slate (#0f172a / #1e293b) and warm amber (#f59e0b) single-page design with clean navigation back to /, /#tiers, /#onboarding, and /#intake.',
+      'Accurate Privacy, Terms, Health Privacy & Accessibility Copy: Updated subprocessors (NASM Edge, Stripe, Resend, Vercel), Founding January 6-month rate lock terms, and Massachusetts statutory disclosures.',
+      'Automated Regression Checks: Added test assertions guaranteeing zero retired multi-page links or legacy headers across all four legal pages.',
+    ],
+  },
   {
     version: '1.59.0',
     date: '2026-12-04',
