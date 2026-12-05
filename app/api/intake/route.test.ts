@@ -11,6 +11,7 @@ describe('Forge Athletic Lean Single-Page Launch Kit & /api/intake', () => {
   beforeEach(() => {
     vi.unstubAllEnvs()
     delete process.env.RESEND_API_KEY
+    delete process.env.NEXT_PUBLIC_PARQ_ESIGN_URL
     resetRateLimiterForTests()
   })
 
@@ -116,6 +117,50 @@ describe('Forge Athletic Lean Single-Page Launch Kit & /api/intake', () => {
     expect(swapMatch?.targetProgramName).toBe('FA | STR | INT | APT | 4d (OPT P2-3)')
     expect(swapMatch?.recommendedBaseProgram).toBe('FA | STR | INT | HOME | 4d (OPT P2-3)')
     expect(swapMatch?.hasInjuryFlag).toBe(true)
+  })
+
+  it('returns validated HTTPS NEXT_PUBLIC_PARQ_ESIGN_URL and rejects non-HTTPS URLs', async () => {
+    process.env.NEXT_PUBLIC_PARQ_ESIGN_URL = 'https://www.jotform.com/sign/260001234567890/invite/abc123'
+    const validReq = new NextRequest('http://localhost:3000/api/intake', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: 'Jordan Taylor',
+        email: 'jordan@example.com',
+        goal: 'Strength & Muscle',
+        experienceLevel: 'Beginner',
+        availability: '3 days/week · 45 min',
+        equipment: 'Commercial Gym',
+        tier: 'Hybrid Coaching',
+        rateMode: 'founding',
+      }),
+    })
+
+    const validRes = await POST(validReq)
+    expect(validRes.status).toBe(200)
+    const validJson = await validRes.json()
+    expect(validJson.parqUrl).toBe('https://www.jotform.com/sign/260001234567890/invite/abc123')
+
+    process.env.NEXT_PUBLIC_PARQ_ESIGN_URL = 'javascript:alert(1)'
+    const unsafeReq = new NextRequest('http://localhost:3000/api/intake', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: 'Jordan Taylor',
+        email: 'jordan@example.com',
+        goal: 'Strength & Muscle',
+        experienceLevel: 'Beginner',
+        availability: '3 days/week · 45 min',
+        equipment: 'Commercial Gym',
+        tier: 'Hybrid Coaching',
+        rateMode: 'founding',
+      }),
+    })
+
+    const unsafeRes = await POST(unsafeReq)
+    expect(unsafeRes.status).toBe(200)
+    const unsafeJson = await unsafeRes.json()
+    expect(unsafeJson.parqUrl).toBeNull()
   })
 
   it('rejects unsupported experience levels with 400', async () => {

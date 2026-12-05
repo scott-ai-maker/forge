@@ -102,6 +102,17 @@ const TIER_PRICE_MAP: Record<TierName, { standard: number; founding: number }> =
   '1-on-1 Virtual': { standard: 399, founding: 299 },
 }
 
+const PUBLIC_PARQ_ESIGN_URL = (() => {
+  const raw = process.env.NEXT_PUBLIC_PARQ_ESIGN_URL?.trim()
+  if (!raw) return null
+  try {
+    const parsed = new URL(raw)
+    return parsed.protocol === 'https:' ? parsed.toString() : null
+  } catch {
+    return null
+  }
+})()
+
 export default function ForgeLaunchPage() {
   const [rateMode, setRateMode] = useState<RateMode>('founding')
 
@@ -120,6 +131,8 @@ export default function ForgeLaunchPage() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [confirmedSummary, setConfirmedSummary] = useState<string | null>(null)
   const [emailedToCoach, setEmailedToCoach] = useState(false)
+  const [parqUrl, setParqUrl] = useState<string | null>(PUBLIC_PARQ_ESIGN_URL)
+  const [clientParqEmailed, setClientParqEmailed] = useState(false)
   const [copiedSummary, setCopiedSummary] = useState(false)
 
   const nameId = useId()
@@ -210,6 +223,8 @@ export default function ForgeLaunchPage() {
       const payload = (await res.json().catch(() => null)) as {
         ok?: boolean
         emailed?: boolean
+        clientEmailed?: boolean
+        parqUrl?: string | null
         summary?: string
         error?: string
       } | null
@@ -221,10 +236,14 @@ export default function ForgeLaunchPage() {
 
       setConfirmedSummary(payload?.summary || fallbackSummary)
       setEmailedToCoach(Boolean(payload?.emailed))
+      setClientParqEmailed(Boolean(payload?.clientEmailed))
+      setParqUrl(payload?.parqUrl ?? PUBLIC_PARQ_ESIGN_URL)
     } catch {
       // Offline / network fallback still shows validated summary with mailto + copy
       setConfirmedSummary(fallbackSummary)
       setEmailedToCoach(false)
+      setClientParqEmailed(false)
+      setParqUrl(PUBLIC_PARQ_ESIGN_URL)
     } finally {
       setSubmitting(false)
     }
@@ -831,6 +850,29 @@ export default function ForgeLaunchPage() {
                         : 'Your onboarding details are validated below. Copy your summary or tap Send via Email so Coach Gordon can issue your NASM Edge invite. Nothing bills until your Edge profile is linked.'}
                     </p>
                   </div>
+
+                  {parqUrl && (
+                    <div className="rounded-xl border-2 border-amber-500/70 bg-amber-500/10 p-5">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-300">
+                        Required Before Week 1 &middot; Takes 2 Minutes
+                      </p>
+                      <h3 className="mt-1.5 text-lg font-extrabold text-white">
+                        Step 2: Sign Your PAR-Q+ &amp; Remote Coaching Waiver
+                      </h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-slate-200">
+                        Complete your health readiness screen and remote coaching waiver now so Coach Gordon can unlock your Week 1 NASM Edge workouts right away.
+                        {clientParqEmailed && ' We also sent this link to your inbox.'}
+                      </p>
+                      <a
+                        href={parqUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-4 inline-flex min-h-[46px] items-center justify-center rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-bold text-slate-950 no-underline shadow-md shadow-amber-500/20 transition hover:bg-amber-400"
+                      >
+                        Complete 2-Min PAR-Q+ &amp; Waiver &rarr;
+                      </a>
+                    </div>
+                  )}
 
                   <div>
                     <div className="mb-2 flex items-center justify-between gap-2">

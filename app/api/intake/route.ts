@@ -32,6 +32,17 @@ function escapeHtml(value: string): string {
     .replace(/'/g, '&#39;')
 }
 
+function resolveSafeHttpsUrl(raw: string | undefined): string | null {
+  const trimmed = raw?.trim()
+  if (!trimmed) return null
+  try {
+    const parsed = new URL(trimmed)
+    return parsed.protocol === 'https:' ? parsed.toString() : null
+  } catch {
+    return null
+  }
+}
+
 export async function POST(req: NextRequest) {
   const rateCheck = checkSlidingWindowRateLimit({
     namespace: 'forge_single_page_intake',
@@ -88,12 +99,18 @@ export async function POST(req: NextRequest) {
     'Billing Rule: Nothing bills until NASM Edge profile is linked.',
   ].join('\n')
 
+  const parqUrl = resolveSafeHttpsUrl(process.env.NEXT_PUBLIC_PARQ_ESIGN_URL)
+
   const edgeMatch = resolveNasmEdgeRecommendation({
     goal: data.goal,
     experienceLevel: data.experienceLevel,
     equipment: data.equipment,
     injuries: injuriesText,
   })
+
+  const preWeek1GateText = parqUrl
+    ? 'PAR-Q+ & Waiver link auto-shown & emailed to client — verify signed PDF before scheduling Week 1.'
+    : 'Send NASM Edge invite + E-Sign PAR-Q+ & Waiver link (docs/client-onboarding-parq-waiver.md) before scheduling Week 1.'
 
   const coachEmailText = edgeMatch
     ? [
@@ -106,7 +123,7 @@ export async function POST(req: NextRequest) {
         `Status: ${edgeMatch.isLiveInEdge ? 'READY IN MY PROGRAMS' : `SWAP FROM LIVE BASE (${edgeMatch.recommendedBaseProgram})`}`,
         `Action: ${edgeMatch.actionSummary}`,
         `Template Guide: ${edgeMatch.templateDocPath}`,
-        'Pre-Week 1 Gate: Send NASM Edge invite + E-Sign PAR-Q+ & Waiver link (docs/client-onboarding-parq-waiver.md) before scheduling Week 1.',
+        `Pre-Week 1 Gate: ${preWeek1GateText}`,
         ...(edgeMatch.hasInjuryFlag
           ? ['Injury Alert: Review Joint Quick-Swap Table in docs/nasm-edge-templates/README.md before scheduling Week 1.']
           : []),
@@ -131,7 +148,7 @@ export async function POST(req: NextRequest) {
           }
           <tr><td style="padding: 4px 0; color: #94a3b8; vertical-align: top;"><strong>Next Step:</strong></td><td style="padding: 4px 0; color: #e2e8f0;">${escapeHtml(edgeMatch.actionSummary)}</td></tr>
           <tr><td style="padding: 4px 0; color: #94a3b8;"><strong>Template Guide:</strong></td><td style="padding: 4px 0; font-family: ui-monospace, monospace; color: #cbd5e1;">${escapeHtml(edgeMatch.templateDocPath)}</td></tr>
-          <tr><td style="padding: 4px 0; color: #94a3b8; vertical-align: top;"><strong>Pre-Week 1 Gate:</strong></td><td style="padding: 4px 0; color: #cbd5e1;">Send NASM Edge invite + E-Sign PAR-Q+ &amp; Waiver link before scheduling Week 1.</td></tr>
+          <tr><td style="padding: 4px 0; color: #94a3b8; vertical-align: top;"><strong>Pre-Week 1 Gate:</strong></td><td style="padding: 4px 0; color: #cbd5e1;">${escapeHtml(preWeek1GateText)}</td></tr>
         </table>
         ${
           edgeMatch.hasInjuryFlag
@@ -145,13 +162,14 @@ export async function POST(req: NextRequest) {
     : ''
 
   let emailed = false
+  let clientEmailed = false
   const resendApiKey = process.env.RESEND_API_KEY?.trim()
   if (resendApiKey) {
-    try {
-      const resend = new Resend(resendApiKey)
-      const fromEmail = process.env.RESEND_FROM_EMAIL?.trim() || 'Forge Athletic <coach@forge-athletic.app>'
-      const toEmail = process.env.COACH_NOTIFICATION_EMAIL?.trim() || 'scott@forge-athletic.app'
+    const resend = new Resend(resendApiKey)
+    const fromEmail = process.env.RESEND_FROM_EMAIL?.trim() || 'Forge Athletic <coach@forge-athletic.app>'
+    const toEmail = process.env.COACH_NOTIFICATION_EMAIL?.trim() || 'scott@forge-athletic.app'
 
+    try {
       await resend.emails.send({
         from: fromEmail,
         to: [toEmail],
@@ -178,13 +196,77 @@ export async function POST(req: NextRequest) {
       })
       emailed = true
     } catch (err) {
-      console.warn('[api/intake] Resend dispatch failed (summary still returned):', err)
+      console.warn('[api/intake] Coach Resend dispatch failed (summary still returned):', err)
+    }
+
+    // Automatically email client their confirmation + 1-click PAR-Q+ & Waiver signing link (when configured)
+    if (parqUrl) {
+      const firstName = data.name.split(/\s+/)[0] || data.name
+      const clientText = [
+        `Hi ${firstName},`,
+        '',
+        'Thanks for requesting your January spot with Forge Athletic! Your intake details have been received.',
+        '',
+        'NEXT STEP (2 MINUTES): Complete your PAR-Q+ Health Readiness Screen & Remote Coaching Waiver here:',
+        parqUrl,
+        '',
+        'WHAT HAPPENS NEXT:',
+        '1. Sign the 2-minute PAR-Q+ & Waiver using the link above.',
+        '2. Watch your inbox for your private NASM Edge mobile app invite from Coach Scott Gordon.',
+        '3. Once your NASM Edge profile is linked and your readiness form is on file, we will confirm your billing link and unlock Week 1.',
+        '',
+        'Reminder: Nothing bills until your NASM Edge profile is linked.',
+        '',
+        `Selected Plan: ${data.tier} — ${rateLabel}`,
+        `Primary Goal: ${data.goal} (${data.experienceLevel})`,
+        '',
+        'Reply directly to this email anytime with questions.',
+        '',
+        '— Scott Gordon, NASM-CPT®',
+        'Forge Athletic Performance, LLC',
+      ].join('\n')
+
+      try {
+        await resend.emails.send({
+          from: fromEmail,
+          to: [data.email],
+          replyTo: toEmail,
+          subject: 'Forge Athletic — Next Step: 2-Min PAR-Q+ & Waiver',
+          text: clientText,
+          html: `
+            <div style="font-family: Inter, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; padding: 24px; border-radius: 12px;">
+              <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #f59e0b;">FORGE ATHLETIC &middot; ONBOARDING STEP 2</p>
+              <h2 style="margin: 0 0 12px; color: #ffffff;">You&rsquo;re in, ${escapeHtml(firstName)} — one quick form before Week 1</h2>
+              <p style="margin: 0 0 16px; color: #cbd5e1; font-size: 14px; line-height: 1.6;">
+                I received your intake for <strong style="color: #ffffff;">${escapeHtml(data.tier)}</strong> (${escapeHtml(rateLabel)}). Before I unlock your Week 1 workouts inside <strong style="color: #ffffff;">NASM Edge</strong>, please complete your 2-minute PAR-Q+ health readiness screen and remote coaching waiver:
+              </p>
+              <div style="margin: 20px 0;">
+                <a href="${escapeHtml(parqUrl)}" style="display: inline-block; background: #f59e0b; color: #020617; font-weight: 700; font-size: 14px; text-decoration: none; padding: 12px 20px; border-radius: 10px;">
+                  Complete 2-Min PAR-Q+ &amp; Waiver &rarr;
+                </a>
+              </div>
+              <p style="margin: 0 0 12px; color: #cbd5e1; font-size: 13px; line-height: 1.6;">
+                <strong style="color: #ffffff;">What happens next:</strong> Once you sign above, watch your inbox for your private <strong style="color: #ffffff;">NASM Edge</strong> app invite. <strong style="color: #fcd34d;">Nothing bills until your NASM Edge profile is linked.</strong>
+              </p>
+              <p style="margin: 16px 0 0; color: #94a3b8; font-size: 12px;">
+                Reply directly to this email anytime with questions.<br />
+                <strong>Scott Gordon, NASM-CPT&reg;</strong> &middot; Forge Athletic Performance, LLC
+              </p>
+            </div>
+          `,
+        })
+        clientEmailed = true
+      } catch (err) {
+        console.warn('[api/intake] Client PAR-Q+ Resend dispatch failed:', err)
+      }
     }
   }
 
   return NextResponse.json({
     ok: true,
     emailed,
+    clientEmailed,
+    parqUrl,
     summary,
   })
 }
