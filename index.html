@@ -540,6 +540,63 @@
               </div>
             </div>
 
+            <fieldset class="space-y-2.5">
+              <legend class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                Training Experience Level *
+              </legend>
+              <p class="text-xs leading-relaxed text-slate-400">
+                Pick the option that best matches your current training background—not what you did years ago—so your Week 1 NASM Edge plan starts at the right volume and pace.
+              </p>
+              <div class="grid gap-3 pt-1 sm:grid-cols-3">
+                <label
+                  data-exp-card="Beginner"
+                  class="flex cursor-pointer flex-col rounded-xl border border-amber-500 bg-amber-500/10 p-3.5 ring-1 ring-amber-500/60 transition"
+                >
+                  <input type="radio" name="experienceLevel" value="Beginner" checked class="sr-only" />
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="exp-title text-sm font-bold text-amber-300">Beginner</span>
+                    <span aria-hidden="true" class="exp-dot flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-amber-400 bg-amber-500">
+                      <span class="h-1.5 w-1.5 rounded-full bg-slate-950"></span>
+                    </span>
+                  </div>
+                  <span class="mt-1 text-[11px] font-semibold text-amber-400/90">0–6 mo &middot; Foundation</span>
+                  <span class="mt-2 text-xs leading-relaxed text-slate-300">
+                    New to structured strength training, returning after 6+ months off, or wanting to lock in safe form, stability, and a steady baseline first.
+                  </span>
+                </label>
+
+                <label
+                  data-exp-card="Intermediate"
+                  class="flex cursor-pointer flex-col rounded-xl border border-slate-700 bg-[#0f172a] p-3.5 transition hover:border-slate-500"
+                >
+                  <input type="radio" name="experienceLevel" value="Intermediate" class="sr-only" />
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="exp-title text-sm font-bold text-white">Intermediate</span>
+                    <span aria-hidden="true" class="exp-dot flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-slate-600 bg-slate-900"></span>
+                  </div>
+                  <span class="mt-1 text-[11px] font-semibold text-amber-400/90">6–24 mo &middot; Progression</span>
+                  <span class="mt-2 text-xs leading-relaxed text-slate-300">
+                    Training consistently for 6+ months with confident squat, hinge, push, and pull form—ready for structured progressive overload and supersets.
+                  </span>
+                </label>
+
+                <label
+                  data-exp-card="Advanced"
+                  class="flex cursor-pointer flex-col rounded-xl border border-slate-700 bg-[#0f172a] p-3.5 transition hover:border-slate-500"
+                >
+                  <input type="radio" name="experienceLevel" value="Advanced" class="sr-only" />
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="exp-title text-sm font-bold text-white">Advanced</span>
+                    <span aria-hidden="true" class="exp-dot flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-slate-600 bg-slate-900"></span>
+                  </div>
+                  <span class="mt-1 text-[11px] font-semibold text-amber-400/90">2+ yrs &middot; Peak Output</span>
+                  <span class="mt-2 text-xs leading-relaxed text-slate-300">
+                    2+ years of consistent structured lifting with strong movement mechanics and high work capacity—ready for heavy strength, hypertrophy, or power blocks.
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
             <div class="grid gap-5 sm:grid-cols-2">
               <div>
                 <label for="client-equipment" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-300">
@@ -755,6 +812,31 @@
         formError.classList.add('hidden')
       }
 
+      function syncExperienceCards() {
+        document.querySelectorAll('[data-exp-card]').forEach(function (card) {
+          const input = card.querySelector('input[type="radio"]')
+          const title = card.querySelector('.exp-title')
+          const dot = card.querySelector('.exp-dot')
+          const active = Boolean(input && input.checked)
+          card.className = active
+            ? 'flex cursor-pointer flex-col rounded-xl border border-amber-500 bg-amber-500/10 p-3.5 ring-1 ring-amber-500/60 transition'
+            : 'flex cursor-pointer flex-col rounded-xl border border-slate-700 bg-[#0f172a] p-3.5 transition hover:border-slate-500'
+          if (title) {
+            title.className = active ? 'exp-title text-sm font-bold text-amber-300' : 'exp-title text-sm font-bold text-white'
+          }
+          if (dot) {
+            dot.className = active
+              ? 'exp-dot flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-amber-400 bg-amber-500'
+              : 'exp-dot flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-slate-600 bg-slate-900'
+            dot.innerHTML = active ? '<span class="h-1.5 w-1.5 rounded-full bg-slate-950"></span>' : ''
+          }
+        })
+      }
+
+      document.querySelectorAll('input[name="experienceLevel"]').forEach(function (radio) {
+        radio.addEventListener('change', syncExperienceCards)
+      })
+
       intakeForm.addEventListener('submit', function (e) {
         e.preventDefault()
         clearError()
@@ -762,6 +844,8 @@
         const name = document.getElementById('client-name').value.trim()
         const email = document.getElementById('client-email').value.trim()
         const goal = document.getElementById('client-goal').value.trim()
+        const expChecked = document.querySelector('input[name="experienceLevel"]:checked')
+        const experienceLevel = expChecked ? expChecked.value : 'Beginner'
         const availability = document.getElementById('client-availability').value.trim()
         const equipment = document.getElementById('client-equipment').value.trim()
         const tier = tierSelect.value
@@ -796,6 +880,7 @@
           'NASM Edge Invite Email: ' + email,
           'Tier Choice: ' + tier + ' — ' + rateLabel,
           'Primary Goal: ' + goal,
+          'Experience Level: ' + experienceLevel,
           'Weekly Availability: ' + availability,
           'Equipment Access: ' + equipment,
           'Injuries / Limits: ' + injuries,

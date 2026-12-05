@@ -40,6 +40,7 @@ describe('Forge Athletic Lean Single-Page Launch Kit & /api/intake', () => {
         name: 'Jordan Taylor',
         email: 'jordan@example.com',
         goal: 'Strength & Muscle',
+        experienceLevel: 'Intermediate',
         availability: '4 days/week · 45 min',
         equipment: 'Home Dumbbells & Bench',
         tier: 'Hybrid Coaching',
@@ -54,8 +55,29 @@ describe('Forge Athletic Lean Single-Page Launch Kit & /api/intake', () => {
     expect(json.ok).toBe(true)
     expect(json.summary).toContain('Jordan Taylor')
     expect(json.summary).toContain('jordan@example.com')
+    expect(json.summary).toContain('Experience Level: Intermediate')
     expect(json.summary).toContain('Hybrid Coaching — Founding January Rate ($149/mo — locked 6 months)')
     expect(json.summary).toContain('Nothing bills until NASM Edge profile is linked.')
+  })
+
+  it('rejects unsupported experience levels with 400', async () => {
+    const req = new NextRequest('http://localhost:3000/api/intake', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: 'Jordan Taylor',
+        email: 'jordan@example.com',
+        goal: 'Strength & Muscle',
+        experienceLevel: 'Pro Athlete',
+        availability: '4 days/week · 45 min',
+        equipment: 'Commercial Gym',
+        tier: 'Hybrid Coaching',
+        rateMode: 'founding',
+      }),
+    })
+
+    const res = await POST(req)
+    expect(res.status).toBe(400)
   })
 
   it('verifies standalone index.html and launch_ops.md contain all required launch kit elements', () => {
@@ -72,6 +94,10 @@ describe('Forge Athletic Lean Single-Page Launch Kit & /api/intake', () => {
     expect(html).toContain('Founding January Rate')
     expect(html).toContain('Standard Rate')
     expect(html).toContain('Nothing bills until Edge profile is linked')
+    expect(html).toContain('Training Experience Level')
+    expect(html).toContain('0–6 mo &middot; Foundation')
+    expect(html).toContain('6–24 mo &middot; Progression')
+    expect(html).toContain('2+ yrs &middot; Peak Output')
     expect(html).toContain('Forge Athletic Performance, LLC')
 
     expect(ops).toContain('25–30')

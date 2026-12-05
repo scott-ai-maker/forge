@@ -6,6 +6,34 @@ import Link from 'next/link'
 
 type RateMode = 'founding' | 'standard'
 type TierName = 'App Programming' | 'Hybrid Coaching' | '1-on-1 Virtual'
+type ExperienceLevel = 'Beginner' | 'Intermediate' | 'Advanced'
+
+interface ExperienceLevelOption {
+  value: ExperienceLevel
+  timeline: string
+  description: string
+}
+
+const EXPERIENCE_LEVELS: readonly ExperienceLevelOption[] = [
+  {
+    value: 'Beginner',
+    timeline: '0–6 mo · Foundation',
+    description:
+      'New to structured strength training, returning after 6+ months off, or wanting to lock in safe form, stability, and a steady baseline first.',
+  },
+  {
+    value: 'Intermediate',
+    timeline: '6–24 mo · Progression',
+    description:
+      'Training consistently for 6+ months with confident squat, hinge, push, and pull form—ready for structured progressive overload and supersets.',
+  },
+  {
+    value: 'Advanced',
+    timeline: '2+ yrs · Peak Output',
+    description:
+      '2+ years of consistent structured lifting with strong movement mechanics and high work capacity—ready for heavy strength, hypertrophy, or power blocks.',
+  },
+] as const
 
 interface TierConfig {
   id: string
@@ -81,6 +109,7 @@ export default function ForgeLaunchPage() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [goal, setGoal] = useState('Strength & Muscle')
+  const [experienceLevel, setExperienceLevel] = useState<ExperienceLevel>('Beginner')
   const [availability, setAvailability] = useState('')
   const [equipment, setEquipment] = useState('Commercial Gym')
   const [tier, setTier] = useState<TierName>('Hybrid Coaching')
@@ -153,6 +182,7 @@ export default function ForgeLaunchPage() {
       `NASM Edge Invite Email: ${cleanEmail}`,
       `Tier Choice: ${tier} — ${rateLabel}`,
       `Primary Goal: ${goal}`,
+      `Experience Level: ${experienceLevel}`,
       `Weekly Availability: ${cleanAvailability}`,
       `Equipment Access: ${equipment}`,
       `Injuries / Limits: ${cleanInjuries}`,
@@ -168,6 +198,7 @@ export default function ForgeLaunchPage() {
           name: cleanName,
           email: cleanEmail,
           goal,
+          experienceLevel,
           availability: cleanAvailability,
           equipment,
           tier,
@@ -658,6 +689,64 @@ export default function ForgeLaunchPage() {
                       />
                     </div>
                   </div>
+
+                  <fieldset className="space-y-2.5">
+                    <legend className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                      Training Experience Level *
+                    </legend>
+                    <p className="text-xs leading-relaxed text-slate-400">
+                      Pick the option that best matches your current training background—not what you did years ago—so your Week 1 NASM Edge plan starts at the right volume and pace.
+                    </p>
+                    <div className="grid gap-3 pt-1 sm:grid-cols-3">
+                      {EXPERIENCE_LEVELS.map(option => {
+                        const isSelected = experienceLevel === option.value
+                        return (
+                          <label
+                            key={option.value}
+                            className={`flex cursor-pointer flex-col rounded-xl border p-3.5 transition ${
+                              isSelected
+                                ? 'border-amber-500 bg-amber-500/10 ring-1 ring-amber-500/60'
+                                : 'border-slate-700 bg-[#0f172a] hover:border-slate-500'
+                            }`}
+                          >
+                            <input
+                              type="radio"
+                              name="experienceLevel"
+                              value={option.value}
+                              checked={isSelected}
+                              onChange={() => setExperienceLevel(option.value)}
+                              className="sr-only"
+                            />
+                            <div className="flex items-center justify-between gap-2">
+                              <span
+                                className={`text-sm font-bold ${
+                                  isSelected ? 'text-amber-300' : 'text-white'
+                                }`}
+                              >
+                                {option.value}
+                              </span>
+                              <span
+                                aria-hidden="true"
+                                className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+                                  isSelected
+                                    ? 'border-amber-400 bg-amber-500'
+                                    : 'border-slate-600 bg-slate-900'
+                                }`}
+                              >
+                                {isSelected && <span className="h-1.5 w-1.5 rounded-full bg-slate-950" />}
+                              </span>
+                            </div>
+                            <span className="mt-1 text-[11px] font-semibold text-amber-400/90">
+                              {option.timeline}
+                            </span>
+                            <span className="mt-2 text-xs leading-relaxed text-slate-300">
+                              {option.description}
+                            </span>
+                          </label>
+                        )
+                      })}
+                    </div>
+                  </fieldset>
 
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>

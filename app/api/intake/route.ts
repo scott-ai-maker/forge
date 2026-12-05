@@ -13,6 +13,7 @@ const intakeSchema = z.object({
   name: z.string().trim().min(2, 'Please enter your full name.').max(120),
   email: z.string().trim().email('Please enter a valid email address for your NASM Edge invite.').max(180),
   goal: z.string().trim().min(2, 'Please select a primary goal.').max(120),
+  experienceLevel: z.enum(['Beginner', 'Intermediate', 'Advanced']).default('Beginner'),
   availability: z.string().trim().min(2, 'Please share your weekly days and minutes available.').max(180),
   equipment: z.string().trim().min(2, 'Please select your equipment access.').max(120),
   tier: z.enum(['App Programming', 'Hybrid Coaching', '1-on-1 Virtual']),
@@ -79,6 +80,7 @@ export async function POST(req: NextRequest) {
     `NASM Edge Invite Email: ${data.email}`,
     `Tier Choice: ${data.tier} — ${rateLabel}`,
     `Primary Goal: ${data.goal}`,
+    `Experience Level: ${data.experienceLevel}`,
     `Weekly Availability: ${data.availability}`,
     `Equipment Access: ${data.equipment}`,
     `Injuries / Limits: ${injuriesText}`,
@@ -108,6 +110,7 @@ export async function POST(req: NextRequest) {
               <tr><td style="padding: 6px 0; color: #94a3b8;"><strong>NASM Edge Email:</strong></td><td style="padding: 6px 0; color: #ffffff;">${escapeHtml(data.email)}</td></tr>
               <tr><td style="padding: 6px 0; color: #94a3b8;"><strong>Tier &amp; Rate:</strong></td><td style="padding: 6px 0; color: #fbbf24;">${escapeHtml(data.tier)} — ${escapeHtml(rateLabel)}</td></tr>
               <tr><td style="padding: 6px 0; color: #94a3b8;"><strong>Primary Goal:</strong></td><td style="padding: 6px 0; color: #ffffff;">${escapeHtml(data.goal)}</td></tr>
+              <tr><td style="padding: 6px 0; color: #94a3b8;"><strong>Experience Level:</strong></td><td style="padding: 6px 0; color: #ffffff;">${escapeHtml(data.experienceLevel)}</td></tr>
               <tr><td style="padding: 6px 0; color: #94a3b8;"><strong>Availability:</strong></td><td style="padding: 6px 0; color: #ffffff;">${escapeHtml(data.availability)}</td></tr>
               <tr><td style="padding: 6px 0; color: #94a3b8;"><strong>Equipment:</strong></td><td style="padding: 6px 0; color: #ffffff;">${escapeHtml(data.equipment)}</td></tr>
               <tr><td style="padding: 6px 0; color: #94a3b8; vertical-align: top;"><strong>Injuries / Limits:</strong></td><td style="padding: 6px 0; color: #ffffff;">${escapeHtml(injuriesText)}</td></tr>
