@@ -1,26 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "crons": [
-    {
-      "path": "/api/marketing/dispatch",
-      "schedule": "0 * * * *"
-    },
-    {
-      "path": "/api/internal/automations/launch-sequence",
-      "schedule": "*/15 * * * *"
-    },
-    {
-      "path": "/api/internal/notifications/weekly-checkin",
-      "schedule": "0 14 * * 0"
-    },
-    {
-      "path": "/api/internal/notifications/sunday-dossier",
-      "schedule": "0 23 * * 0"
-    },
-    {
-      "path": "/api/internal/notifications/access-expiring",
-      "schedule": "0 15 * * *"
-    }
-  ]
+  "crons": []
 }
-

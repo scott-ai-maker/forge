@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forge Athletic | Remote Strength &amp; Conditioning via NASM Edge</title>
+  <meta
+    name="description"
+    content="Remote strength and conditioning built around your calendar. Years of 1-on-1 coaching, delivered through NASM Edge with weekly adjustments—not a recycled PDF. Founding spots open January."
+  />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            slate: {
+              950: '#0a0f1d',
+              900: '#0f172a',
+              800: '#1e293b',
+            },
+            amber: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .subtle-grid {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0f172a] text-slate-100 antialiased selection:bg-amber-500/30 selection:text-amber-200">
+  <!-- Skip Link -->
+  <a
+    href="#main"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-amber-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950"
+  >
+    Skip to content
+  </a>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-[#0f172a]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+      <!-- Brand Wordmark + Custom Logo Placeholder Slot -->
+      <a href="#" class="group flex items-center gap-3 focus:outline-none">
+        <!--
+          CUSTOM LOGO SLOT:
+          Replace this placeholder div with your <img> or inline <svg> logo mark:
+          e.g. <img src="/images/brand/forge-crest-mark.png" alt="Forge Athletic" class="h-10 w-10 rounded-lg object-cover border border-amber-500/30" />
+        -->
+        <div
+          aria-label="Custom logo slot"
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-dashed border-amber-500/50 bg-[#1e293b] text-amber-400 transition group-hover:border-amber-400"
+          title="Replace with your custom logo image or SVG"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 19V5h14M5 12h10" />
+          </svg>
+        </div>
+        <div class="leading-none">
+          <span class="block text-base font-extrabold tracking-[0.16em] text-white sm:text-lg">
+            FORGE ATHLETIC
+          </span>
+          <span class="mt-1 block text-[11px] font-medium tracking-wide text-slate-400">
+            Remote Strength &amp; Conditioning
+          </span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary" class="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex">
+        <a href="#tiers" class="transition hover:text-amber-400">Coaching Tiers</a>
+        <a href="#onboarding" class="transition hover:text-amber-400">How It Works</a>
+        <a href="#intake" class="transition hover:text-amber-400">Apply</a>
+      </nav>
+
+      <a
+        href="#intake"
+        class="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-amber-500 px-4 py-2 text-sm font-bold text-slate-950 shadow-sm shadow-amber-500/20 transition hover:bg-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:ring-offset-2 focus:ring-offset-[#0f172a]"
+      >
+        Claim Founding Spot
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden border-b border-slate-800/80">
+      <div class="subtle-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true"></div>
+      <div
+        class="pointer-events-none absolute -top-24 left-1/2 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-amber-500/10 blur-3xl"
+        aria-hidden="true"
+      ></div>
+
+      <div class="relative mx-auto max-w-4xl px-4 pt-16 pb-14 text-center sm:px-6 sm:pt-24 sm:pb-20">
+        <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-[#1e293b]/90 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-amber-300">
+          <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+          <span>Founding January Cohort · Limited Roster</span>
+        </div>
+
+        <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.08]">
+          Remote strength and conditioning built around your calendar.
+        </h1>
+
+        <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          Years of 1-on-1 coaching, delivered through <strong class="font-semibold text-white">NASM Edge</strong> with
+          weekly adjustments—not a recycled PDF. Founding spots open January.
+        </p>
+
+        <div class="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+          <a
+            href="#intake"
+            class="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-amber-500 px-6 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-400 sm:w-auto"
+          >
+            Request January Founding Spot &rarr;
+          </a>
+          <a
+            href="#tiers"
+            class="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl border border-slate-700 bg-[#1e293b] px-6 py-3 text-sm font-semibold text-slate-200 transition hover:border-slate-500 hover:text-white sm:w-auto"
+          >
+            Compare Coaching Tiers
+          </a>
+        </div>
+
+        <p class="mt-5 text-xs text-slate-400">
+          No payment due today &middot; Nothing bills until your NASM Edge profile is linked.
+        </p>
+      </div>
+    </section>
+
+    <!-- Trust & Integration Bar -->
+    <section aria-label="Credentials and Platform Trust Bar" class="border-b border-slate-800 bg-[#1e293b]/60">
+      <div class="mx-auto max-w-6xl px-4 py-5 sm:px-6">
+        <div class="flex flex-col items-center justify-center gap-3 text-center text-xs font-semibold text-slate-200 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2 sm:text-sm">
+          <div class="flex items-center gap-2">
+            <span class="flex h-5 w-5 items-center justify-center rounded-full bg-amber-500/15 text-amber-400">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42 0l-3.8-3.825a1 1 0 1 1 1.418-1.41l3.09 3.11 6.492-6.535a1 1 0 0 1 1.414-.004Z" clip-rule="evenodd" />
+              </svg>
+            </span>
+            <span>NASM-Certified Coach</span>
+          </div>
+
+          <span class="hidden text-slate-600 sm:inline" aria-hidden="true">&bull;</span>
+
+          <div class="flex items-center gap-2">
+            <span class="flex h-5 w-5 items-center justify-center rounded-full bg-amber-500/15 text-amber-400">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10 1.5 3 4.5v5.1c0 4.35 2.98 8.33 7 9.4 4.02-1.07 7-5.05 7-9.4V4.5l-7-3Zm3.28 6.72a.75.75 0 0 0-1.06-1.06L9 10.38 7.78 9.16a.75.75 0 0 0-1.06 1.06l1.75 1.75a.75.75 0 0 0 1.06 0l3.75-3.75Z" clip-rule="evenodd" />
+              </svg>
+            </span>
+            <span>Insured (general, professional &amp; cyber liability)</span>
+          </div>
+
+          <span class="hidden text-slate-600 sm:inline" aria-hidden="true">&bull;</span>
+
+          <div class="flex items-center gap-2">
+            <span class="flex h-5 w-5 items-center justify-center rounded-full bg-amber-500/15 text-amber-400">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M5.5 2A2.5 2.5 0 0 0 3 4.5v11A2.5 2.5 0 0 0 5.5 18h9a2.5 2.5 0 0 0 2.5-2.5v-11A2.5 2.5 0 0 0 14.5 2h-9ZM8 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z" />
+              </svg>
+            </span>
+            <span>Delivered in NASM Edge</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NASM Edge + Standards Overview -->
+    <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+      <div class="grid gap-6 md:grid-cols-3">
+        <div class="rounded-2xl border border-slate-800 bg-[#1e293b]/70 p-6">
+          <div class="text-xs font-bold uppercase tracking-widest text-amber-400">NASM Edge Delivery</div>
+          <h2 class="mt-2 text-lg font-bold text-white">One clean app for every workout</h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Your calendar, exercise demos, load tracking, and coach messaging all live inside the official NASM Edge app—no messy spreadsheets or generic templates.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-[#1e293b]/70 p-6">
+          <div class="text-xs font-bold uppercase tracking-widest text-amber-400">Weekly Coaching Loop</div>
+          <h2 class="mt-2 text-lg font-bold text-white">Adjusted to your real week</h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Travel week, tight 30-minute window, or a cranky shoulder? Your programming adapts weekly around your actual equipment, recovery, and schedule.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-[#1e293b]/70 p-6">
+          <div class="text-xs font-bold uppercase tracking-widest text-amber-400">Protection &amp; Privacy</div>
+          <h2 class="mt-2 text-lg font-bold text-white">Insured, including cyber liability</h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Operated by Forge Athletic Performance, LLC with active general, professional, and cyber liability coverage so your coaching and client data stay protected.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coaching Tiers (Interactive Rate Toggle) -->
+    <section id="tiers" class="scroll-mt-20 border-t border-slate-800/80 bg-[#0b1222]/60 py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-amber-400">Coaching Tiers</p>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            Simple tiers. Real weekly adjustments.
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+            Lock in our Founding January Rate for 6 full months when you reserve a January spot.
+          </p>
+
+          <!-- Interactive Rate Toggle -->
+          <div class="mt-7 inline-flex items-center rounded-xl border border-slate-700 bg-[#1e293b] p-1" role="group" aria-label="Pricing rate toggle">
+            <button
+              type="button"
+              id="btn-rate-founding"
+              data-rate="founding"
+              aria-pressed="true"
+              class="rounded-lg bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 transition sm:text-sm"
+            >
+              Founding January Rate
+              <span class="ml-1 hidden rounded bg-slate-950/15 px-1.5 py-0.5 text-[11px] font-extrabold sm:inline">
+                6-Mo Lock
+              </span>
+            </button>
+            <button
+              type="button"
+              id="btn-rate-standard"
+              data-rate="standard"
+              aria-pressed="false"
+              class="rounded-lg px-4 py-2 text-xs font-semibold text-slate-300 transition hover:text-white sm:text-sm"
+            >
+              Standard Rate
+            </button>
+          </div>
+          <p id="rate-caption" class="mt-2.5 text-xs font-medium text-amber-300">
+            Founding January Rate is locked for your first 6 months of continuous coaching.
+          </p>
+        </div>
+
+        <!-- 3 Tier Cards -->
+        <div class="mt-10 grid gap-6 lg:grid-cols-3">
+          <!-- Tier A: App Programming -->
+          <article class="flex flex-col rounded-2xl border border-slate-800 bg-[#1e293b]/80 p-6 sm:p-7">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Tier 01</span>
+              <span class="rounded-full border border-slate-700 bg-slate-900/70 px-2.5 py-0.5 text-[11px] font-semibold text-slate-300">
+                Self-Guided + Weekly Coach Edits
+              </span>
+            </div>
+            <h3 class="mt-3 text-2xl font-extrabold text-white">App Programming</h3>
+            <p class="mt-2 text-sm text-slate-300">
+              Structured weekly workouts delivered inside NASM Edge with asynchronous form notes.
+            </p>
+
+            <div class="mt-6 flex items-baseline gap-2 border-b border-slate-700/80 pb-6">
+              <span class="tier-price text-4xl font-extrabold tracking-tight text-white" data-tier="App Programming" data-standard="129" data-founding="99">$99</span>
+              <span class="text-sm font-medium text-slate-400">/ month</span>
+              <span class="tier-compare ml-auto text-xs font-medium text-slate-400 line-through" data-standard-text="Standard $129/mo">Standard $129/mo</span>
+            </div>
+
+            <ul class="mt-6 space-y-3 text-sm text-slate-200">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-amber-400">&check;</span>
+                <span>Weekly workout updates built around your schedule in NASM Edge</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-amber-400">&check;</span>
+                <span>Asynchronous form notes on submitted lift clips</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-amber-400">&check;</span>
+                <span>Equipment &amp; injury-aware exercise substitutions</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-amber-400">&check;</span>
+                <span>In-app workout logging &amp; exercise video library</span>
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              data-select-tier="App Programming"
+              class="mt-8 inline-flex min-h-[46px] w-full items-center justify-center rounded-xl border border-slate-600 bg-slate-900/80 px-4 py-2.5 text-sm font-bold text-white transition hover:border-amber-400 hover:text-amber-300"
+            >
+              Select App Programming
+            </button>
+          </article>
+
+          <!-- Tier B: Hybrid Coaching -->
+          <article class="relative flex flex-col rounded-2xl border-2 border-amber-500/80 bg-[#1e293b] p-6 shadow-xl shadow-black/40 sm:p-7">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Tier 02 &middot; Most Popular</span>
+              <span class="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">
+                Weekly Check-In
+              </span>
+            </div>
+            <h3 class="mt-3 text-2xl font-extrabold text-white">Hybrid Coaching</h3>
+            <p class="mt-2 text-sm text-slate-300">
+              Everything in App Programming, plus one structured weekly check-in and optional target setting.
+            </p>
+
+            <div class="mt-6 flex items-baseline gap-2 border-b border-slate-700/80 pb-6">
+              <span class="tier-price text-4xl font-extrabold tracking-tight text-white" data-tier="Hybrid Coaching" data-standard="199" data-founding="149">$149</span>
+              <span class="text-sm font-medium text-slate-400">/ month</span>
+              <span class="tier-compare ml-auto text-xs font-medium text-amber-300/80 line-through" data-standard-text="Standard $199/mo">Standard $199/mo</span>
+            </div>
+
+            <ul class="mt-6 space-y-3 text-sm text-slate-200">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-amber-400">&check;</span>
+                <span>Everything in App Programming inside NASM Edge</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-amber-400">&check;</span>
+                <span>One dedicated weekly check-in &amp; progression review</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-amber-400">&check;</span>
+                <span>Optional habit, step, and nutrition target setting</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-amber-400">&check;</span>
+                <span>Priority async video form feedback &amp; load adjustments</span>
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              data-select-tier="Hybrid Coaching"
+              class="mt-8 inline-flex min-h-[46px] w-full items-center justify-center rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-bold text-slate-950 shadow-md shadow-amber-500/20 transition hover:bg-amber-400"
+            >
+              Select Hybrid Coaching
+            </button>
+          </article>
+
+          <!-- Tier C: 1-on-1 Virtual -->
+          <article class="flex flex-col rounded-2xl border border-slate-800 bg-[#1e293b]/80 p-6 sm:p-7">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Tier 03</span>
+              <span class="rounded-full border border-slate-700 bg-slate-900/70 px-2.5 py-0.5 text-[11px] font-semibold text-slate-300">
+                Limited Live Spots
+              </span>
+            </div>
+            <h3 class="mt-3 text-2xl font-extrabold text-white">1-on-1 Virtual</h3>
+            <p class="mt-2 text-sm text-slate-300">
+              Everything in Hybrid Coaching, plus scheduled live remote coaching sessions.
+            </p>
+
+            <div class="mt-6 flex items-baseline gap-2 border-b border-slate-700/80 pb-6">
+              <span class="tier-price text-4xl font-extrabold tracking-tight text-white" data-tier="1-on-1 Virtual" data-standard="399" data-founding="299">$299</span>
+              <span class="text-sm font-medium text-slate-400">/ month</span>
+              <span class="tier-compare ml-auto text-xs font-medium text-slate-400 line-through" data-standard-text="Standard $399/mo">Standard $399/mo</span>
+            </div>
+
+            <ul class="mt-6 space-y-3 text-sm text-slate-200">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-amber-400">&check;</span>
+                <span>Everything in Hybrid Coaching &amp; NASM Edge programming</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-amber-400">&check;</span>
+                <span>Scheduled live remote 1-on-1 coaching sessions</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-amber-400">&check;</span>
+                <span>Real-time movement screening &amp; live form cueing</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-amber-400">&check;</span>
+                <span>Bespoke return-to-lifting &amp; travel periodization</span>
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              data-select-tier="1-on-1 Virtual"
+              class="mt-8 inline-flex min-h-[46px] w-full items-center justify-center rounded-xl border border-slate-600 bg-slate-900/80 px-4 py-2.5 text-sm font-bold text-white transition hover:border-amber-400 hover:text-amber-300"
+            >
+              Select 1-on-1 Virtual
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Onboarding Sequence -->
+    <section id="onboarding" class="scroll-mt-20 border-t border-slate-800/80 py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-amber-400">Onboarding Sequence</p>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            Zero guesswork from invite to Week 1.
+          </h2>
+          <p class="mt-3 text-sm text-slate-300 sm:text-base">
+            Nothing bills until your NASM Edge profile is linked and your Week 1 plan is confirmed.
+          </p>
+        </div>
+
+        <ol class="mt-12 grid gap-6 md:grid-cols-3">
+          <li class="relative rounded-2xl border border-slate-800 bg-[#1e293b]/70 p-6">
+            <div class="flex items-center gap-3">
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-500/15 font-mono text-sm font-extrabold text-amber-400">
+                01
+              </span>
+              <h3 class="text-lg font-bold text-white">Send short form</h3>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">
+              Tell me your goals, weekly days and minutes available, equipment on hand, and any joint limits. Takes two minutes.
+            </p>
+          </li>
+
+          <li class="relative rounded-2xl border border-slate-800 bg-[#1e293b]/70 p-6">
+            <div class="flex items-center gap-3">
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-500/15 font-mono text-sm font-extrabold text-amber-400">
+                02
+              </span>
+              <h3 class="text-lg font-bold text-white">Accept Edge invite</h3>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">
+              I review your intake and send your private NASM Edge invitation so you can download the app and complete your baseline setup.
+            </p>
+          </li>
+
+          <li class="relative rounded-2xl border border-amber-500/35 bg-[#1e293b]/90 p-6">
+            <div class="flex items-center gap-3">
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-500 font-mono text-sm font-extrabold text-slate-950">
+                03
+              </span>
+              <h3 class="text-lg font-bold text-white">Confirm billing &amp; Week 1</h3>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">
+              Once your Edge profile is linked, we confirm your rate and unlock Week 1. <strong class="text-amber-300">Nothing bills until Edge profile is linked.</strong>
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Minimalist Intake Form -->
+    <section id="intake" class="scroll-mt-20 border-t border-slate-800/80 bg-[#0b1222]/70 py-16 sm:py-20">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <div class="rounded-2xl border border-slate-700/80 bg-[#1e293b] p-6 shadow-2xl shadow-black/40 sm:p-9">
+          <div class="border-b border-slate-700/80 pb-6">
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-amber-400">January Founding Intake</p>
+            <h2 class="mt-2 text-2xl font-extrabold text-white sm:text-3xl">
+              Request your NASM Edge invite
+            </h2>
+            <p class="mt-2 text-sm text-slate-300">
+              No card required today. Submit your details below to lock in your spot and generate your onboarding summary.
+            </p>
+          </div>
+
+          <!-- Form View -->
+          <form id="intake-form" novalidate class="mt-6 space-y-5">
+            <div id="form-error" role="alert" class="hidden rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200"></div>
+
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="client-name" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                  Full Name *
+                </label>
+                <input
+                  id="client-name"
+                  name="name"
+                  type="text"
+                  required
+                  autocomplete="name"
+                  placeholder="Jordan Taylor"
+                  class="min-h-[46px] w-full rounded-xl border border-slate-700 bg-[#0f172a] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
+                />
+              </div>
+
+              <div>
+                <label for="client-email" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                  Email for NASM Edge Invite *
+                </label>
+                <input
+                  id="client-email"
+                  name="email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  placeholder="jordan@example.com"
+                  class="min-h-[46px] w-full rounded-xl border border-slate-700 bg-[#0f172a] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
+                />
+              </div>
+            </div>
+
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="client-goal" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                  Primary Goal *
+                </label>
+                <select
+                  id="client-goal"
+                  name="goal"
+                  required
+                  class="min-h-[46px] w-full rounded-xl border border-slate-700 bg-[#0f172a] px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
+                >
+                  <option value="Strength & Muscle">Strength &amp; Lean Muscle</option>
+                  <option value="Fat Loss & Conditioning">Fat Loss &amp; Conditioning</option>
+                  <option value="Joint-Friendly Longevity">Joint-Friendly Strength &amp; Mobility</option>
+                  <option value="Athletic Performance">Athletic Conditioning &amp; Stamina</option>
+                  <option value="Consistent Routine">Rebuild a Consistent Routine</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="client-availability" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                  Weekly Days / Minutes Available *
+                </label>
+                <input
+                  id="client-availability"
+                  name="availability"
+                  type="text"
+                  required
+                  placeholder="e.g., 3–4 days/week · 45 min/session"
+                  class="min-h-[46px] w-full rounded-xl border border-slate-700 bg-[#0f172a] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
+                />
+              </div>
+            </div>
+
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="client-equipment" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                  Equipment Access *
+                </label>
+                <select
+                  id="client-equipment"
+                  name="equipment"
+                  required
+                  class="min-h-[46px] w-full rounded-xl border border-slate-700 bg-[#0f172a] px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
+                >
+                  <option value="Commercial Gym">Full Commercial Gym</option>
+                  <option value="Home Dumbbells & Bench">Home Dumbbells / Bands / Bench</option>
+                  <option value="Garage Barbell Setup">Garage Gym (Barbell + Rack)</option>
+                  <option value="Apartment / Hotel Gym">Apartment or Hotel Gym</option>
+                  <option value="Bodyweight Only">Bodyweight / Minimal Gear</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="client-tier" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                  Tier Choice *
+                </label>
+                <select
+                  id="client-tier"
+                  name="tier"
+                  required
+                  class="min-h-[46px] w-full rounded-xl border border-slate-700 bg-[#0f172a] px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
+                >
+                  <option value="App Programming">App Programming</option>
+                  <option value="Hybrid Coaching" selected>Hybrid Coaching (Most Popular)</option>
+                  <option value="1-on-1 Virtual">1-on-1 Virtual</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="client-injuries" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                Injuries, Joint Sensitivities, or Limits
+              </label>
+              <textarea
+                id="client-injuries"
+                name="injuries"
+                rows="3"
+                placeholder="Share any past injuries, tender joints, or movement restrictions (or type 'None')."
+                class="w-full rounded-xl border border-slate-700 bg-[#0f172a] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-col items-stretch justify-between gap-3 pt-2 sm:flex-row sm:items-center">
+              <p class="text-xs text-slate-400">
+                Active rate: <strong id="form-rate-label" class="text-amber-300">Founding January Rate (6-Month Lock)</strong>
+              </p>
+              <button
+                type="submit"
+                class="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-amber-500 px-6 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:ring-offset-2 focus:ring-offset-[#1e293b]"
+              >
+                Submit Intake &amp; Request Edge Invite &rarr;
+              </button>
+            </div>
+          </form>
+
+          <!-- Confirmation State + Copyable Summary -->
+          <div id="intake-confirmation" class="mt-6 hidden space-y-5" aria-live="polite">
+            <div class="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4">
+              <div class="flex items-center gap-2 text-sm font-bold text-emerald-300">
+                <span>&check;</span>
+                <span>Intake Ready — Next Step: Accept Your NASM Edge Invite</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-200">
+                Your onboarding details have been validated. Copy your summary below for your records (or email/text it directly if submitting offline). Remember: nothing bills until your NASM Edge profile is linked.
+              </p>
+            </div>
+
+            <div>
+              <div class="mb-2 flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Copyable Intake Summary</span>
+                <button
+                  type="button"
+                  id="btn-copy-summary"
+                  class="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-amber-500/50 bg-amber-500/15 px-3 py-1.5 text-xs font-bold text-amber-300 transition hover:bg-amber-500/25"
+                >
+                  Copy Summary
+                </button>
+              </div>
+              <pre
+                id="intake-summary-output"
+                class="overflow-x-auto rounded-xl border border-slate-700 bg-[#0f172a] p-4 font-mono text-xs leading-relaxed text-slate-200"
+              ></pre>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <a
+                id="mailto-fallback-link"
+                href="mailto:scott@forge-athletic.app"
+                class="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-amber-400"
+              >
+                Send Summary via Email &rarr;
+              </a>
+              <button
+                type="button"
+                id="btn-reset-form"
+                class="inline-flex min-h-[42px] items-center justify-center rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-semibold text-slate-300 transition hover:border-slate-500 hover:text-white"
+              >
+                Edit / Submit Another
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Compact Footer -->
+  <footer class="border-t border-slate-800 bg-[#0a0f1d]">
+    <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-10 text-xs text-slate-400 sm:px-6 md:flex-row md:items-center md:justify-between">
+      <div class="space-y-1.5">
+        <div class="font-bold tracking-wider text-slate-200">
+          FORGE ATHLETIC &middot; Operated by Forge Athletic Performance, LLC
+        </div>
+        <p class="max-w-2xl leading-relaxed text-slate-400">
+          <strong class="text-slate-300">Insurance &amp; Scope Disclosure:</strong> Forge Athletic Performance, LLC maintains active general liability, professional liability, and cyber liability insurance coverage. Coaching services provide NASM-certified personal training and conditioning guidance—not medical care, diagnosis, or physical therapy. NASM&reg; and NASM Edge are registered trademarks of the National Academy of Sports Medicine.
+        </p>
+      </div>
+      <div class="shrink-0 text-slate-500">
+        &copy; <span id="footer-year"></span> Forge Athletic Performance, LLC
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    ;(function () {
+      const TIER_RATES = {
+        'App Programming': { standard: 129, founding: 99 },
+        'Hybrid Coaching': { standard: 199, founding: 149 },
+        '1-on-1 Virtual': { standard: 399, founding: 299 },
+      }
+
+      let activeRateMode = 'founding'
+
+      const btnFounding = document.getElementById('btn-rate-founding')
+      const btnStandard = document.getElementById('btn-rate-standard')
+      const rateCaption = document.getElementById('rate-caption')
+      const formRateLabel = document.getElementById('form-rate-label')
+      const tierSelect = document.getElementById('client-tier')
+      const intakeForm = document.getElementById('intake-form')
+      const formError = document.getElementById('form-error')
+      const confirmationBox = document.getElementById('intake-confirmation')
+      const summaryOutput = document.getElementById('intake-summary-output')
+      const btnCopySummary = document.getElementById('btn-copy-summary')
+      const btnResetForm = document.getElementById('btn-reset-form')
+      const mailtoLink = document.getElementById('mailto-fallback-link')
+      const yearEl = document.getElementById('footer-year')
+
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear())
+
+      function setRateMode(mode) {
+        activeRateMode = mode === 'standard' ? 'standard' : 'founding'
+        const isFounding = activeRateMode === 'founding'
+
+        btnFounding.setAttribute('aria-pressed', String(isFounding))
+        btnStandard.setAttribute('aria-pressed', String(!isFounding))
+
+        if (isFounding) {
+          btnFounding.className = 'rounded-lg bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 transition sm:text-sm'
+          btnStandard.className = 'rounded-lg px-4 py-2 text-xs font-semibold text-slate-300 transition hover:text-white sm:text-sm'
+          rateCaption.textContent = 'Founding January Rate is locked for your first 6 months of continuous coaching.'
+          formRateLabel.textContent = 'Founding January Rate (6-Month Lock)'
+        } else {
+          btnStandard.className = 'rounded-lg bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 transition sm:text-sm'
+          btnFounding.className = 'rounded-lg px-4 py-2 text-xs font-semibold text-slate-300 transition hover:text-white sm:text-sm'
+          rateCaption.textContent = 'Standard monthly coaching rates · Month-to-month, no long-term lock-in.'
+          formRateLabel.textContent = 'Standard Monthly Rate'
+        }
+
+        document.querySelectorAll('.tier-price').forEach(function (el) {
+          const val = isFounding ? el.getAttribute('data-founding') : el.getAttribute('data-standard')
+          el.textContent = '$' + val
+        })
+
+        document.querySelectorAll('.tier-compare').forEach(function (el) {
+          el.style.visibility = isFounding ? 'visible' : 'hidden'
+        })
+      }
+
+      btnFounding.addEventListener('click', function () {
+        setRateMode('founding')
+      })
+      btnStandard.addEventListener('click', function () {
+        setRateMode('standard')
+      })
+
+      document.querySelectorAll('[data-select-tier]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const chosen = btn.getAttribute('data-select-tier')
+          if (chosen && tierSelect) {
+            tierSelect.value = chosen
+          }
+          const intakeEl = document.getElementById('intake')
+          if (intakeEl) intakeEl.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          const nameInput = document.getElementById('client-name')
+          if (nameInput) setTimeout(function () { nameInput.focus() }, 350)
+        })
+      })
+
+      function showError(msg) {
+        formError.textContent = msg
+        formError.classList.remove('hidden')
+      }
+
+      function clearError() {
+        formError.textContent = ''
+        formError.classList.add('hidden')
+      }
+
+      intakeForm.addEventListener('submit', function (e) {
+        e.preventDefault()
+        clearError()
+
+        const name = document.getElementById('client-name').value.trim()
+        const email = document.getElementById('client-email').value.trim()
+        const goal = document.getElementById('client-goal').value.trim()
+        const availability = document.getElementById('client-availability').value.trim()
+        const equipment = document.getElementById('client-equipment').value.trim()
+        const tier = tierSelect.value
+        const injuries = document.getElementById('client-injuries').value.trim() || 'None reported'
+
+        if (!name || name.length < 2) {
+          showError('Please enter your full name.')
+          document.getElementById('client-name').focus()
+          return
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showError('Please enter a valid email address for your NASM Edge invite.')
+          document.getElementById('client-email').focus()
+          return
+        }
+        if (!availability) {
+          showError('Please share how many days and minutes per week you have available.')
+          document.getElementById('client-availability').focus()
+          return
+        }
+
+        const price = TIER_RATES[tier] ? TIER_RATES[tier][activeRateMode] : 149
+        const rateLabel =
+          activeRateMode === 'founding'
+            ? 'Founding January Rate ($' + price + '/mo — locked 6 months)'
+            : 'Standard Rate ($' + price + '/mo)'
+
+        const summaryText = [
+          'FORGE ATHLETIC — CLIENT INTAKE SUMMARY',
+          '======================================',
+          'Name: ' + name,
+          'NASM Edge Invite Email: ' + email,
+          'Tier Choice: ' + tier + ' — ' + rateLabel,
+          'Primary Goal: ' + goal,
+          'Weekly Availability: ' + availability,
+          'Equipment Access: ' + equipment,
+          'Injuries / Limits: ' + injuries,
+          'Billing Rule: Nothing bills until NASM Edge profile is linked.',
+        ].join('\n')
+
+        summaryOutput.textContent = summaryText
+        mailtoLink.href =
+          'mailto:scott@forge-athletic.app?subject=' +
+          encodeURIComponent('Forge Athletic January Intake — ' + name + ' (' + tier + ')') +
+          '&body=' +
+          encodeURIComponent(summaryText)
+
+        intakeForm.classList.add('hidden')
+        confirmationBox.classList.remove('hidden')
+      })
+
+      btnCopySummary.addEventListener('click', function () {
+        const text = summaryOutput.textContent || ''
+        if (!text) return
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            btnCopySummary.textContent = '✓ Copied!'
+            setTimeout(function () {
+              btnCopySummary.textContent = 'Copy Summary'
+            }, 2200)
+          })
+        }
+      })
+
+      btnResetForm.addEventListener('click', function () {
+        confirmationBox.classList.add('hidden')
+        intakeForm.classList.remove('hidden')
+        clearError()
+      })
+
+      setRateMode('founding')
+    })()
+  </script>
+</body>
+</html>

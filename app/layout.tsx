@@ -1,11 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import './globals.css'
-import MobilePortraitLock from '@/components/ui/MobilePortraitLock'
-import ServiceWorkerRegistrar from '@/components/ui/ServiceWorkerRegistrar'
-import PwaInstallPrompt from '@/components/ui/PwaInstallPrompt'
-import TelemetryBootstrap from '@/components/telemetry/TelemetryBootstrap'
-import ForgeSalesConcierge from '@/components/marketing/ForgeSalesConcierge'
 
 const barlowCondensed = localFont({
   src: [
@@ -108,7 +103,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#090A0D',
+  themeColor: '#0f172a',
   viewportFit: 'cover',
   interactiveWidget: 'resizes-content',
 }
@@ -210,16 +205,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body suppressHydrationWarning>
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-xl focus:bg-emerald-400 focus:px-4 focus:py-2 focus:font-bold focus:text-[#090A0D] focus:shadow-lg focus:ring-2 focus:ring-white/80 focus:outline-none"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-xl focus:bg-amber-500 focus:px-4 focus:py-2 focus:font-bold focus:text-slate-950 focus:shadow-lg focus:outline-none"
         >
           Skip to main content
         </a>
-        <MobilePortraitLock />
-        <ServiceWorkerRegistrar />
-        <TelemetryBootstrap />
-        <PwaInstallPrompt />
         {children}
-        <ForgeSalesConcierge />
       </body>
     </html>
   )

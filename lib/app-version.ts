@@ -4,9 +4,9 @@
  * https://semver.org/spec/v2.0.0.html
  */
 
-export const APP_VERSION = '1.58.0'
-export const APP_RELEASE_DATE = '2026-11-14'
-export const APP_RELEASE_CODENAME = '30-Second Camera Readiness Check Studio Media & Loops'
+export const APP_VERSION = '1.59.0'
+export const APP_RELEASE_DATE = '2026-12-04'
+export const APP_RELEASE_CODENAME = 'Lean Single-Page NASM Edge Launch Kit'
 
 export type ReleaseCategory = 'major' | 'feature' | 'intelligence' | 'fix' | 'security'
 
@@ -32,6 +32,21 @@ export interface ReleaseLogEntry {
 }
 
 export const RELEASE_LOG: ReleaseLogEntry[] = [
+  {
+    version: '1.59.0',
+    date: '2026-12-04',
+    codename: 'Lean Single-Page NASM Edge Launch Kit',
+    category: 'feature',
+    badge: 'Lean Launch Kit',
+    title: 'v1.59.0 — Lean Single-Page Launch Site, NASM Edge Delivery & Founding January Rates',
+    summary:
+      'Simplifies Forge Athletic into a lean, high-trust single-page launch site backed by NASM Edge programming delivery, Founding January 6-month locked rates ($99 / $149 / $299 vs. $129 / $199 / $399 Standard), validated /api/intake email routing, and a pre-January operations playbook.',
+    highlights: [
+      'Self-Contained Launch Kit & Live Single-Page App: Shipped standalone index.html and matching Next.js homepage (ForgeLaunchPage) in dark slate (#0f172a / #1e293b) and warm amber (#f59e0b) with custom logo slot, NASM Edge proof, and general/professional/cyber liability trust disclosures.',
+      'Interactive Founding January vs. Standard Tiers: Configured App Programming ($99/$129), Hybrid Coaching ($149/$199), and 1-on-1 Virtual ($299/$399) synced directly into a minimalist intake form with validated confirmation and copyable summary.',
+      'Lean Operations & Routing: Added rate-limited POST /api/intake with Resend delivery, simplified proxy.ts single-page routing, cleared legacy Vercel crons, and authored launch_ops.md (weekly time-blocks, reactivation templates, and pre-January workflow test checklist).',
+    ],
+  },
   {
     version: '1.58.0',
     date: '2026-11-14',
