@@ -48,7 +48,8 @@ Create one reusable signing template in any HIPAA/TLS-secured e-sign tool that o
 - **Current Medications Affecting Heart Rate, Blood Pressure, or Balance (if any):** `___________________________`
 - **Joint Sensitivities, Past Surgeries, or Movement Restrictions (for exercise swaps):** `___________________________`
 - **Emergency Contact (Name, Relationship & Phone — for Remote ERAP):** `___________________________`
-- **Training Location Address (for 1-on-1 Virtual live sessions only, optional for async tiers):** `___________________________`
+- **Training Location Address (Required for 1-on-1 Virtual live sessions only; optional for async tiers):** `___________________________`
+- **Local Police / EMS 10-Digit Dispatch Number (Required for 1-on-1 Virtual live sessions only; optional otherwise — dialing 911 from Coach Gordon's phone routes to MA, not the client's town):** `___________________________`
 
 ---
 
@@ -80,7 +81,7 @@ Excited to get your January coaching block rolling! I just sent your private **N
 Before I unlock your Week 1 workouts and send your Stripe link (remember: **nothing bills until your Edge profile is linked**), please complete these two quick steps (~3 minutes total):
 
 1. **Accept your NASM Edge invite:** Check your inbox for the invite from NASM Edge, download the **NASM Edge** mobile app (iOS/Android), and finish creating your client profile.
-2. **Sign your 2-minute PAR-Q+ & Remote Coaching Waiver:** **[INSERT YOUR E-SIGN LINK HERE]**
+2. **Sign your 2-minute PAR-Q+ & Remote Coaching Waiver:** **https://form.jotform.com/263387050130045**
 
 As soon as both are complete, I'll load your personalized Week 1 workouts straight into your NASM Edge calendar and confirm your Founding January billing link.
 
