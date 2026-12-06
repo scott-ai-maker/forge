@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 
 const ALLOWED_PUBLIC_PATHS = new Set([
   '/',
+  '/meet',
   '/privacy',
   '/terms',
   '/health-privacy',

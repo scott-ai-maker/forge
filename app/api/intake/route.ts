@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { z } from 'zod'
+import { resolveSafeGoogleMeetUrl } from '@/lib/google-meet'
 import { resolveNasmEdgeRecommendation } from '@/lib/nasm-edge-mapping'
 import { checkSlidingWindowRateLimit, resolveRequestSubjectKey } from '@/src/lib/security/rateLimiter'
 
@@ -100,6 +101,10 @@ export async function POST(req: NextRequest) {
   ].join('\n')
 
   const parqUrl = resolveSafeHttpsUrl(process.env.NEXT_PUBLIC_PARQ_ESIGN_URL)
+  const hasGoogleMeetConfigured = Boolean(resolveSafeGoogleMeetUrl(process.env.COACH_GOOGLE_MEET_URL))
+  const siteOrigin = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://forge-athletic.app').replace(/\/+$/, '')
+  const virtualMeetLink =
+    data.tier === '1-on-1 Virtual' && hasGoogleMeetConfigured ? `${siteOrigin}/meet` : null
 
   const edgeMatch = resolveNasmEdgeRecommendation({
     goal: data.goal,
@@ -219,6 +224,12 @@ export async function POST(req: NextRequest) {
         '',
         `Selected Plan: ${data.tier} — ${rateLabel}`,
         `Primary Goal: ${data.goal} (${data.experienceLevel})`,
+        ...(virtualMeetLink
+          ? [
+              '',
+              `LIVE 1-ON-1 VIRTUAL STUDIO LINK (bookmark for scheduled sessions): ${virtualMeetLink}`,
+            ]
+          : []),
         '',
         'Reply directly to this email anytime with questions.',
         '',
@@ -248,6 +259,13 @@ export async function POST(req: NextRequest) {
               <p style="margin: 0 0 12px; color: #cbd5e1; font-size: 13px; line-height: 1.6;">
                 <strong style="color: #ffffff;">What happens next:</strong> Once you sign above, watch your inbox for your private <strong style="color: #ffffff;">NASM Edge</strong> app invite. <strong style="color: #fcd34d;">Nothing bills until your NASM Edge profile is linked.</strong>
               </p>
+              ${
+                virtualMeetLink
+                  ? `<div style="margin: 16px 0; padding: 12px 14px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; font-size: 13px; color: #e2e8f0;">
+                      <strong style="color: #fbbf24;">1-on-1 Virtual Studio Room:</strong> Bookmark <a href="${escapeHtml(virtualMeetLink)}" style="color: #fcd34d; font-weight: 700;">${escapeHtml(virtualMeetLink)}</a> for your scheduled live remote sessions (we&rsquo;ll also include it in every calendar invite).
+                    </div>`
+                  : ''
+              }
               <p style="margin: 16px 0 0; color: #94a3b8; font-size: 12px;">
                 Reply directly to this email anytime with questions.<br />
                 <strong>Scott Gordon, NASM-CPT&reg;</strong> &middot; Forge Athletic Performance, LLC

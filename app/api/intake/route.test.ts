@@ -4,6 +4,7 @@ import { NextRequest } from 'next/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { resetRateLimiterForTests } from '@/src/lib/security/rateLimiter'
 import { resolveNasmEdgeRecommendation } from '@/lib/nasm-edge-mapping'
+import { GET as getMeetRedirect } from '@/app/meet/route'
 import { POST } from './route'
 import { proxy } from '@/proxy'
 
@@ -12,6 +13,7 @@ describe('Forge Athletic Lean Single-Page Launch Kit & /api/intake', () => {
     vi.unstubAllEnvs()
     delete process.env.RESEND_API_KEY
     delete process.env.NEXT_PUBLIC_PARQ_ESIGN_URL
+    delete process.env.COACH_GOOGLE_MEET_URL
     resetRateLimiterForTests()
   })
 
@@ -228,6 +230,20 @@ describe('Forge Athletic Lean Single-Page Launch Kit & /api/intake', () => {
 
     const privacyRes = await proxy(new NextRequest('http://localhost:3000/privacy'))
     expect(privacyRes.headers.get('location')).toBeNull()
+
+    const meetProxyRes = await proxy(new NextRequest('http://localhost:3000/meet'))
+    expect(meetProxyRes.headers.get('location')).toBeNull()
+
+    process.env.COACH_GOOGLE_MEET_URL = 'https://meet.google.com/hei-yadx-jfr'
+    const meetOkRes = await getMeetRedirect(new NextRequest('http://localhost:3000/meet'))
+    expect(meetOkRes.status).toBe(307)
+    expect(meetOkRes.headers.get('location')).toBe('https://meet.google.com/hei-yadx-jfr')
+    expect(meetOkRes.headers.get('x-robots-tag')).toBe('noindex, nofollow')
+
+    process.env.COACH_GOOGLE_MEET_URL = 'https://evil.example.com/phish'
+    const meetBlockedRes = await getMeetRedirect(new NextRequest('http://localhost:3000/meet'))
+    expect(meetBlockedRes.status).toBe(307)
+    expect(meetBlockedRes.headers.get('location')).toBe('http://localhost:3000/')
 
     const oldPackagesRes = await proxy(new NextRequest('http://localhost:3000/packages'))
     expect(oldPackagesRes.status).toBe(307)
